@@ -1,0 +1,14 @@
+[book]
+title = "jekt"
+authors = ["enji"]
+language = "en"
+src = "src"
+
+[build]
+# Branch 配信ならビルド出力を直接配信先へ指定する例（Actions なら -d で上書き可）
+build-dir = "../../jekt"
+
+[output.html]
+site-url = "/jekt/"
+git-repository-url = "https://github.com/enji/jekt"
+edit-url-template = "https://github.com/enji/jekt/edit/main/docs/{path}"

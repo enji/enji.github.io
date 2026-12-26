@@ -1,0 +1,1214 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>jekt</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-978adda2.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-5cf570cd.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">jekt</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/enji/jekt" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="jekt"><a class="header" href="#jekt">Jekt</a></h1>
+<p>Jekt is a Cargo-style meta-build system for C and C++. Compared to general-purpose build systems, it intentionally constrains project layout and build workflows to keep day-to-day usage simple.</p>
+<h2 id="features"><a class="header" href="#features">Features</a></h2>
+<ul>
+<li><strong>GCC and Clang support</strong>, including LTO with appropriate archiver selection (<code>gcc-ar</code> / <code>llvm-ar</code>)</li>
+<li><strong>Ninja build generation</strong>, emitting <code>build.ninja</code> and <code>compile_commands.json</code> from <code>Jekt.toml</code></li>
+<li><strong>Dependency discovery and resolution via <code>pkgconf</code></strong>, with <code>Jekt.lock</code> locking, workspace path dependencies, and <code>.pc</code> export</li>
+<li><strong>Qt Widgets support (Qt 5 and Qt 6)</strong> with automatic <code>moc</code> (including inline <code>moc</code>), <code>uic</code> (<code>.ui</code>), and <code>rcc</code> (<code>.qrc</code>) rules</li>
+<li><strong>Staged packaging workflow</strong> via <code>install</code> and <code>uninstall</code> (<code>--prefix</code>, <code>--destdir</code>, <code>--dry-run</code>)</li>
+</ul>
+<h2 id="minimal-usage"><a class="header" href="#minimal-usage">Minimal Usage</a></h2>
+<p>If Jekt is not installed yet, see <a href="#installation">Installation</a> first.</p>
+<pre><code class="language-sh">jekt new sample1
+cd sample1
+jekt run
+</code></pre>
+<p>Expected output:</p>
+<pre><code class="language-text">Hello from sample1!
+</code></pre>
+<h2 id="current-scope-v010"><a class="header" href="#current-scope-v010">Current Scope (<code>v0.1.0</code>)</a></h2>
+<ul>
+<li><strong>Supported platform:</strong> Linux (Windows / MSVC and MSYS2 UCRT64 are not supported yet).</li>
+<li><strong>Qt scope:</strong> Qt Widgets only — Qt Quick / QML is not supported.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
+<p>Requires Rust 1.85+ (Edition 2024).</p>
+<h2 id="build-from-source"><a class="header" href="#build-from-source">Build from Source</a></h2>
+<pre><code class="language-sh">git clone https://github.com/enji/jekt.git
+cd jekt
+cargo build --release --locked
+</code></pre>
+<p>The compiled binary is written to <code>target/release/jekt</code>.</p>
+<h2 id="optional-install-with-cargo"><a class="header" href="#optional-install-with-cargo">Optional: Install with Cargo</a></h2>
+<p>To install <code>jekt</code> onto your <code>PATH</code> (Cargo’s bin directory):</p>
+<pre><code class="language-sh">cargo install --path . --locked
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="new--init"><a class="header" href="#new--init"><code>new</code> / <code>init</code></a></h1>
+<p>Create a new Jekt project in a new directory (<code>new</code>), or initialize one in an existing directory (<code>init</code>).</p>
+<h2 id="basic-usage"><a class="header" href="#basic-usage">Basic Usage</a></h2>
+<p>Create a new project (defaults to the <code>bin</code> template):</p>
+<pre><code class="language-sh">jekt new sample1
+</code></pre>
+<p>Select a template explicitly with <code>-t</code> / <code>--template</code>:</p>
+<pre><code class="language-sh">jekt new my-lib -t lib
+jekt new my-app -t qt6-app
+jekt new my-qt-lib -t qt6-lib
+</code></pre>
+<p>Initialize a project in the current directory:</p>
+<pre><code class="language-sh">jekt init
+jekt init --name my-lib -t lib
+</code></pre>
+<h2 id="arguments"><a class="header" href="#arguments">Arguments</a></h2>
+<h3 id="name-new-only"><a class="header" href="#name-new-only"><code>&lt;NAME&gt;</code> (<code>new</code> only)</a></h3>
+<p>Project directory and package name.</p>
+<h2 id="options"><a class="header" href="#options">Options</a></h2>
+<p>Unless marked otherwise, options apply to both <code>jekt new</code> and <code>jekt init</code>.</p>
+<h3 id="--name-name-init-only"><a class="header" href="#--name-name-init-only"><code>--name &lt;NAME&gt;</code> (<code>init</code> only)</a></h3>
+<p>Sets the package name. Defaults to the current directory name.</p>
+<h3 id="--force-init-only"><a class="header" href="#--force-init-only"><code>--force</code> (<code>init</code> only)</a></h3>
+<p>Overwrites existing files if present.</p>
+<h3 id="-t---template-template"><a class="header" href="#-t---template-template"><code>-t, --template &lt;TEMPLATE&gt;</code></a></h3>
+<p>Selects the project template to generate.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Value</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>bin</code></td><td>C++ executable project (default)</td></tr>
+<tr><td><code>lib</code></td><td>C++ library project</td></tr>
+<tr><td><code>header-only</code></td><td>Header-only C++ library project</td></tr>
+<tr><td><code>qt6-app</code></td><td>Qt 6 Widgets C++ desktop application</td></tr>
+<tr><td><code>qt6-lib</code></td><td>Qt 6 Widgets C++ static library with <code>.pc</code> export</td></tr>
+<tr><td><code>qt5-app</code></td><td>Qt 5 Widgets C++ desktop application</td></tr>
+<tr><td><code>qt5-lib</code></td><td>Qt 5 Widgets C++ static library with <code>.pc</code> export</td></tr>
+<tr><td><code>c-bin</code></td><td>Pure C executable project</td></tr>
+<tr><td><code>c-lib</code></td><td>Pure C library project</td></tr>
+<tr><td><code>mixed</code></td><td>Mixed C and C++ project</td></tr>
+</tbody>
+</table>
+</div>
+<p>Qt Widgets templates set <code>[qt]</code> with <code>enabled = true</code>, an explicit <code>version</code> (<code>"6"</code> or <code>"5"</code>), and <code>modules = ["Widgets", "Gui", "Core"]</code>. See the <a href="https://github.com/enji/jekt/blob/main/docs/06-qt-widgets.md">Qt Widgets guide</a> for details on <code>moc</code>, <code>uic</code>, and <code>rcc</code>.</p>
+<h3 id="--std-std"><a class="header" href="#--std-std"><code>--std &lt;STD&gt;</code></a></h3>
+<p>Sets the C++ language standard (for example, <code>c++20</code>, <code>c++23</code>). Default: <code>c++23</code>.</p>
+<h3 id="--c-std-c_std"><a class="header" href="#--c-std-c_std"><code>--c-std &lt;C_STD&gt;</code></a></h3>
+<p>Sets the C language standard (for example, <code>c11</code>, <code>c17</code>, <code>c23</code>). Default: <code>c17</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="generate--build--run"><a class="header" href="#generate--build--run"><code>generate</code> / <code>build</code> / <code>run</code></a></h1>
+<p>Generate Ninja build files without compiling (<code>generate</code>), compile the current project (<code>build</code>), or build and execute a binary or example target (<code>run</code>).</p>
+<h2 id="basic-usage-1"><a class="header" href="#basic-usage-1">Basic Usage</a></h2>
+<p>Generate <code>build.ninja</code> and <code>compile_commands.json</code> without building:</p>
+<pre><code class="language-sh">jekt generate
+</code></pre>
+<p>Compile the current project (debug/dev by default, or with <code>--release</code>):</p>
+<pre><code class="language-sh">jekt build
+jekt build --release
+</code></pre>
+<p>Build only one binary or example target:</p>
+<pre><code class="language-sh">jekt build --bin sample1
+jekt build --example basic
+jekt build --examples
+</code></pre>
+<p>Build and run the binary target, forwarding arguments after <code>--</code>:</p>
+<pre><code class="language-sh">jekt run
+jekt run -- --help
+jekt run --bin tool -- --flag value
+</code></pre>
+<p>Build or run an example target (when defined under <code>examples/</code>):</p>
+<pre><code class="language-sh">jekt run --example demo
+</code></pre>
+<h2 id="arguments-1"><a class="header" href="#arguments-1">Arguments</a></h2>
+<h3 id="args-run-only"><a class="header" href="#args-run-only"><code>[ARGS]...</code> (<code>run</code> only)</a></h3>
+<p>Arguments passed to the executed binary after <code>--</code>.</p>
+<h2 id="options-1"><a class="header" href="#options-1">Options</a></h2>
+<p>Unless marked otherwise, options apply to <code>generate</code>, <code>build</code>, and <code>run</code>.</p>
+<h3 id="--release"><a class="header" href="#--release"><code>--release</code></a></h3>
+<p>Builds artifacts in release mode with optimizations.</p>
+<h3 id="--profile-profile"><a class="header" href="#--profile-profile"><code>--profile &lt;PROFILE&gt;</code></a></h3>
+<p>Builds artifacts using the specified profile.</p>
+<h3 id="--features-features"><a class="header" href="#--features-features"><code>--features &lt;FEATURES&gt;</code></a></h3>
+<p>Comma-separated list of features to activate.</p>
+<h3 id="--no-default-features"><a class="header" href="#--no-default-features"><code>--no-default-features</code></a></h3>
+<p>Does not activate the <code>default</code> feature.</p>
+<h3 id="--force"><a class="header" href="#--force"><code>--force</code></a></h3>
+<p>Forces regeneration of <code>build.ninja</code> and <code>compile_commands.json</code>.</p>
+<h3 id="--pkgconf-pkgconf"><a class="header" href="#--pkgconf-pkgconf"><code>--pkgconf &lt;PKGCONF&gt;</code></a></h3>
+<p>Path or name of the <code>pkgconf</code> executable. Default: <code>pkgconf</code>. Build commands use this value only and do not read <code>[toolchain].pkgconf</code>.</p>
+<h3 id="--cc-cc"><a class="header" href="#--cc-cc"><code>--cc &lt;CC&gt;</code></a></h3>
+<p>Path or name of the C compiler. Overrides <code>Jekt.toml</code> and <code>$CC</code>.</p>
+<h3 id="--cxx-cxx"><a class="header" href="#--cxx-cxx"><code>--cxx &lt;CXX&gt;</code></a></h3>
+<p>Path or name of the C++ compiler. Overrides <code>Jekt.toml</code> and <code>$CXX</code>.</p>
+<h3 id="--locked"><a class="header" href="#--locked"><code>--locked</code></a></h3>
+<p>Fails if <code>Jekt.lock</code> is missing or out of date.</p>
+<h3 id="--update-lock"><a class="header" href="#--update-lock"><code>--update-lock</code></a></h3>
+<p>Refreshes <code>Jekt.lock</code> before generating or building.</p>
+<h3 id="--bin-bin-build--run"><a class="header" href="#--bin-bin-build--run"><code>--bin &lt;BIN&gt;</code> (<code>build</code> / <code>run</code>)</a></h3>
+<p>Builds (<code>build</code>) only the specified binary target, or names the binary target to run (<code>run</code>). An unknown target is an error.</p>
+<h3 id="--example-example-build--run"><a class="header" href="#--example-example-build--run"><code>--example &lt;EXAMPLE&gt;</code> (<code>build</code> / <code>run</code>)</a></h3>
+<p>Builds (<code>build</code>) or runs (<code>run</code>) only the specified example target.</p>
+<h3 id="--examples-build-only"><a class="header" href="#--examples-build-only"><code>--examples</code> (<code>build</code> only)</a></h3>
+<p>Builds all example targets under <code>examples/</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="test--clean"><a class="header" href="#test--clean"><code>test</code> / <code>clean</code></a></h1>
+<p>Build and run all tests under <code>tests/</code> (<code>test</code>), or remove build artifacts from <code>target/</code> (<code>clean</code>).</p>
+<h2 id="basic-usage-2"><a class="header" href="#basic-usage-2">Basic Usage</a></h2>
+<p>Build and run all test targets:</p>
+<pre><code class="language-sh">jekt test
+jekt test --release
+</code></pre>
+<p>Run one test target or forward arguments to every executed test binary:</p>
+<pre><code class="language-sh">jekt test --test basic_test
+jekt test -- --flag value
+</code></pre>
+<p>Remove all build artifacts under <code>target/</code>:</p>
+<pre><code class="language-sh">jekt clean
+</code></pre>
+<p>Preview removals or clean only a single profile:</p>
+<pre><code class="language-sh">jekt clean --dry-run
+jekt clean --release
+jekt clean --profile dev
+</code></pre>
+<h2 id="arguments-2"><a class="header" href="#arguments-2">Arguments</a></h2>
+<h3 id="args-test-only"><a class="header" href="#args-test-only"><code>[ARGS]...</code> (<code>test</code> only)</a></h3>
+<p>Arguments passed to each executed test binary after <code>--</code>.</p>
+<h2 id="options-2"><a class="header" href="#options-2">Options</a></h2>
+<h3 id="test"><a class="header" href="#test"><code>test</code></a></h3>
+<p><code>test</code> accepts the 10 common build and lock options from <a href="#generate--build--run"><code>generate</code> / <code>build</code> / <code>run</code></a>, plus <code>--test</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Option</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>--release</code></td><td>Builds artifacts in release mode with optimizations.</td></tr>
+<tr><td><code>--profile &lt;PROFILE&gt;</code></td><td>Builds artifacts using the specified profile.</td></tr>
+<tr><td><code>--features &lt;FEATURES&gt;</code></td><td>Comma-separated list of features to activate.</td></tr>
+<tr><td><code>--no-default-features</code></td><td>Does not activate the <code>default</code> feature.</td></tr>
+<tr><td><code>--force</code></td><td>Forces regeneration of <code>build.ninja</code> and <code>compile_commands.json</code>.</td></tr>
+<tr><td><code>--pkgconf &lt;PKGCONF&gt;</code></td><td>Path or name of the <code>pkgconf</code> executable. Default: <code>pkgconf</code>.</td></tr>
+<tr><td><code>--cc &lt;CC&gt;</code></td><td>Path or name of the C compiler. Overrides <code>Jekt.toml</code> and <code>$CC</code>.</td></tr>
+<tr><td><code>--cxx &lt;CXX&gt;</code></td><td>Path or name of the C++ compiler. Overrides <code>Jekt.toml</code> and <code>$CXX</code>.</td></tr>
+<tr><td><code>--locked</code></td><td>Fails if <code>Jekt.lock</code> is missing or out of date.</td></tr>
+<tr><td><code>--update-lock</code></td><td>Refreshes <code>Jekt.lock</code> before generating or building.</td></tr>
+<tr><td><code>--test &lt;TEST&gt;</code></td><td>Runs only the specified test target. An unknown name is an error listing available tests.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="clean"><a class="header" href="#clean"><code>clean</code></a></h3>
+<p>Without <code>--release</code> or <code>--profile</code>, <code>clean</code> removes <code>target/</code> and the <code>compile_commands.json</code> symlink. It leaves a regular <code>compile_commands.json</code> file and <code>Jekt.lock</code> untouched, fails when run outside a Jekt project, and is a no-op if <code>target/</code> does not exist.</p>
+<h4 id="--release-1"><a class="header" href="#--release-1"><code>--release</code></a></h4>
+<p>Cleans only the <code>release</code> target directory (and a matching <code>compile_commands.json</code> symlink).</p>
+<h4 id="--profile-profile-1"><a class="header" href="#--profile-profile-1"><code>--profile &lt;PROFILE&gt;</code></a></h4>
+<p>Cleans only the specified profile target directory (and a matching <code>compile_commands.json</code> symlink).</p>
+<p>Profile names are rejected if empty, <code>.</code>, or containing <code>..</code>, <code>/</code>, or <code>\</code>. Names containing single dots such as <code>v1.0</code> are allowed.</p>
+<h4 id="--dry-run"><a class="header" href="#--dry-run"><code>--dry-run</code></a></h4>
+<p>Prints planned removals without deleting any files.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="pkg-list--pkg-search--pkg-info"><a class="header" href="#pkg-list--pkg-search--pkg-info"><code>pkg-list</code> / <code>pkg-search</code> / <code>pkg-info</code></a></h1>
+<p>Inspect packages known to <code>pkgconf</code> using flat subcommands (for example, <code>jekt pkg-info</code>, not <code>jekt pkg info</code>). These commands are read-only and do not modify <code>Jekt.toml</code> or <code>Jekt.lock</code>.</p>
+<h2 id="basic-usage-3"><a class="header" href="#basic-usage-3">Basic Usage</a></h2>
+<p>List all available packages (or names only for scripting/piping):</p>
+<pre><code class="language-sh">jekt pkg-list
+jekt pkg-list --names-only
+</code></pre>
+<p>Search packages by case-insensitive substring in their name or description:</p>
+<pre><code class="language-sh">jekt pkg-search qt
+jekt pkg-search image --names-only
+</code></pre>
+<p>Inspect details for a specific package, including static link flags or an extra <code>.pc</code> directory:</p>
+<pre><code class="language-sh">jekt pkg-info zlib
+jekt pkg-info zlib --static
+jekt pkg-info mylib --with-path /opt/custom/lib/pkgconfig
+</code></pre>
+<h2 id="arguments-3"><a class="header" href="#arguments-3">Arguments</a></h2>
+<h3 id="query-pkg-search-only"><a class="header" href="#query-pkg-search-only"><code>&lt;QUERY&gt;</code> (<code>pkg-search</code> only)</a></h3>
+<p>Case-insensitive substring matched against package names and descriptions.</p>
+<h3 id="name-pkg-info-only"><a class="header" href="#name-pkg-info-only"><code>&lt;NAME&gt;</code> (<code>pkg-info</code> only)</a></h3>
+<p>Package name to inspect.</p>
+<h2 id="options-3"><a class="header" href="#options-3">Options</a></h2>
+<p>Unless marked otherwise, options apply to <code>pkg-list</code>, <code>pkg-search</code>, and <code>pkg-info</code>.</p>
+<h3 id="--pkgconf-pkgconf-1"><a class="header" href="#--pkgconf-pkgconf-1"><code>--pkgconf &lt;PKGCONF&gt;</code></a></h3>
+<p>Path or name of the <code>pkgconf</code> executable. Falls back to <code>[toolchain].pkgconf</code> in <code>Jekt.toml</code>, then <code>pkgconf</code>.</p>
+<h3 id="--with-path-with_path"><a class="header" href="#--with-path-with_path"><code>--with-path &lt;WITH_PATH&gt;</code></a></h3>
+<p>Additional <code>pkgconf</code> search path for <code>.pc</code> files. Can be specified multiple times.</p>
+<h3 id="--names-only-pkg-list--pkg-search"><a class="header" href="#--names-only-pkg-list--pkg-search"><code>--names-only</code> (<code>pkg-list</code> / <code>pkg-search</code>)</a></h3>
+<p>Prints only package names.</p>
+<h3 id="--static-pkg-info-only"><a class="header" href="#--static-pkg-info-only"><code>--static</code> (<code>pkg-info</code> only)</a></h3>
+<p>Queries static link flags.</p>
+<h2 id="notes"><a class="header" href="#notes">Notes</a></h2>
+<ul>
+<li><strong>pkgconf lookup:</strong> <code>--pkgconf</code> &gt; <code>[toolchain].pkgconf</code> &gt; <code>pkgconf</code>.</li>
+<li><strong>1-character module names:</strong> Some versions of <code>pkgconf</code> fail silently (exit status 1, no output) when querying a 1-character <code>.pc</code> basename via <code>PKG_CONFIG_PATH</code>. Use module names of 2 or more characters; Jekt prints a diagnostic hint when this occurs.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="pkg-add--pkg-remove"><a class="header" href="#pkg-add--pkg-remove"><code>pkg-add</code> / <code>pkg-remove</code></a></h1>
+<p>Add a dependency or local workspace project to <code>Jekt.toml</code> (<code>pkg-add</code>), or remove dependencies from <code>Jekt.toml</code> (<code>pkg-remove</code>, alias: <code>pkg-rm</code>).</p>
+<h2 id="basic-usage-4"><a class="header" href="#basic-usage-4">Basic Usage</a></h2>
+<p>Add a <code>pkgconf</code> dependency, optionally with a version requirement (quote operators such as <code>&gt;=</code> in your shell):</p>
+<pre><code class="language-sh">jekt pkg-add zlib
+jekt pkg-add "fmt@&gt;=10"
+</code></pre>
+<p>Add to <code>[dev-dependencies]</code> or <code>[private-dependencies]</code>, or mark a dependency optional:</p>
+<pre><code class="language-sh">jekt pkg-add doctest --dev
+jekt pkg-add mylib --private
+jekt pkg-add foo --optional
+</code></pre>
+<p>Add a local Jekt project as a workspace dependency:</p>
+<pre><code class="language-sh">jekt pkg-add --path ../my-lib
+</code></pre>
+<p>Preview changes without modifying <code>Jekt.toml</code>, or skip <code>pkgconf</code> verification:</p>
+<pre><code class="language-sh">jekt pkg-add zlib --dry-run
+jekt pkg-add mylib --no-verify
+</code></pre>
+<p>Remove one or more dependencies (optionally scoped to a table; <code>pkg-rm</code> is an alias for <code>pkg-remove</code>):</p>
+<pre><code class="language-sh">jekt pkg-remove zlib
+jekt pkg-rm doctest --dev
+jekt pkg-remove my-lib --workspace
+jekt pkg-remove foo bar --dry-run
+</code></pre>
+<h2 id="arguments-4"><a class="header" href="#arguments-4">Arguments</a></h2>
+<h3 id="spec-pkg-add-only"><a class="header" href="#spec-pkg-add-only"><code>[SPEC]</code> (<code>pkg-add</code> only)</a></h3>
+<p>Dependency specification in <code>&lt;NAME&gt;</code> or <code>&lt;NAME&gt;@&lt;REQ&gt;</code> format. Optional in the CLI syntax.</p>
+<ul>
+<li>Without <code>--path</code>, <code>[SPEC]</code> is required; <code>&lt;NAME&gt;</code> alone is verified with <code>pkgconf</code> unless <code>--no-verify</code> is passed.</li>
+<li>With <code>--path &lt;DIR&gt;</code>, <code>[SPEC]</code> may be omitted. If provided, it must use <code>&lt;NAME&gt;</code> without <code>@&lt;REQ&gt;</code> and match the <code>.pc</code> package name exported by the target project; otherwise <code>pkg-add</code> errors.</li>
+</ul>
+<h3 id="names-pkg-remove-only"><a class="header" href="#names-pkg-remove-only"><code>&lt;NAMES&gt;...</code> (<code>pkg-remove</code> only)</a></h3>
+<p>One or more dependency names to remove.</p>
+<h2 id="options-4"><a class="header" href="#options-4">Options</a></h2>
+<p>Unless marked otherwise, options apply to both <code>pkg-add</code> and <code>pkg-remove</code>.</p>
+<h3 id="--dev"><a class="header" href="#--dev"><code>--dev</code></a></h3>
+<p>Targets <code>[dev-dependencies]</code> (adds to it with <code>pkg-add</code>, or removes only from it with <code>pkg-remove</code>). For <code>pkg-add</code>, mutually exclusive with <code>--private</code> and <code>--path</code>.</p>
+<h3 id="--private"><a class="header" href="#--private"><code>--private</code></a></h3>
+<p>Targets <code>[private-dependencies]</code> (adds to it with <code>pkg-add</code>, or removes only from it with <code>pkg-remove</code>). For <code>pkg-add</code>, mutually exclusive with <code>--dev</code> and <code>--path</code>.</p>
+<h3 id="--dry-run-1"><a class="header" href="#--dry-run-1"><code>--dry-run</code></a></h3>
+<p>Prints planned changes without modifying <code>Jekt.toml</code>.</p>
+<h3 id="--path-path-pkg-add-only"><a class="header" href="#--path-path-pkg-add-only"><code>--path &lt;PATH&gt;</code> (<code>pkg-add</code> only)</a></h3>
+<p>Adds a local <code>.pc</code>-exporting Jekt project as a workspace dependency. The target must contain <code>Jekt.toml</code> and a library target with <code>export-pc</code> enabled; self-dependencies are rejected. Cannot be combined with <code>@&lt;REQ&gt;</code>, <code>--dev</code>, <code>--private</code>, or <code>--optional</code>.</p>
+<h3 id="--optional-pkg-add-only"><a class="header" href="#--optional-pkg-add-only"><code>--optional</code> (<code>pkg-add</code> only)</a></h3>
+<p>Marks the dependency as optional. Mutually exclusive with <code>--path</code>.</p>
+<h3 id="--pkgconf-pkgconf-pkg-add-only"><a class="header" href="#--pkgconf-pkgconf-pkg-add-only"><code>--pkgconf &lt;PKGCONF&gt;</code> (<code>pkg-add</code> only)</a></h3>
+<p>Path or name of the <code>pkgconf</code> executable. Falls back to <code>[toolchain].pkgconf</code> in <code>Jekt.toml</code>, then <code>pkgconf</code>.</p>
+<h3 id="--with-path-with_path-pkg-add-only"><a class="header" href="#--with-path-with_path-pkg-add-only"><code>--with-path &lt;WITH_PATH&gt;</code> (<code>pkg-add</code> only)</a></h3>
+<p>Additional <code>pkgconf</code> search path for <code>.pc</code> files. Can be specified multiple times.</p>
+<h3 id="--no-verify-pkg-add-only"><a class="header" href="#--no-verify-pkg-add-only"><code>--no-verify</code> (<code>pkg-add</code> only)</a></h3>
+<p>Skips <code>pkgconf</code> verification when adding a dependency.</p>
+<h3 id="--workspace-pkg-remove-only"><a class="header" href="#--workspace-pkg-remove-only"><code>--workspace</code> (<code>pkg-remove</code> only)</a></h3>
+<p>Removes only from <code>[workspace-dependencies]</code>. <code>--dev</code>, <code>--private</code>, and <code>--workspace</code> are mutually exclusive; without any of them, <code>pkg-remove</code> removes the named dependencies from all four dependency tables.</p>
+<h2 id="notes-1"><a class="header" href="#notes-1">Notes</a></h2>
+<ul>
+<li><strong>Alias:</strong> <code>pkg-rm</code> is an alias for <code>pkg-remove</code>.</li>
+<li><strong>Editing and lockfile:</strong> Edits preserve comments in <code>Jekt.toml</code>, prune empty dependency tables on removal, and keep an existing <code>Jekt.lock</code> in sync when present.</li>
+<li><strong>Qt modules:</strong> Adding or removing Qt module dependencies emits a warning or hint when related <code>[qt]</code> settings may need attention. See the Qt Widgets guide for details.</li>
+<li><strong>1-character module names:</strong> Some versions of <code>pkgconf</code> fail silently (exit status 1, no output) when querying a 1-character <code>.pc</code> basename via <code>PKG_CONFIG_PATH</code>. Use module names of 2 or more characters; Jekt prints a diagnostic hint when this occurs.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="install--uninstall"><a class="header" href="#install--uninstall"><code>install</code> / <code>uninstall</code></a></h1>
+<p>Install built binaries, libraries, headers, and <code>.pc</code> files (<code>install</code>), or remove previously installed files from an install prefix (<code>uninstall</code>).</p>
+<h2 id="basic-usage-5"><a class="header" href="#basic-usage-5">Basic Usage</a></h2>
+<p>Install into the default prefix (<code>$HOME/.jekt</code>):</p>
+<pre><code class="language-sh">jekt install
+</code></pre>
+<p>Stage an installation under a custom prefix and <code>DESTDIR</code>:</p>
+<pre><code class="language-sh">jekt install --prefix /usr/local --destdir /tmp/stage
+</code></pre>
+<p>Install only a specific binary target, or preview actions without building or writing files:</p>
+<pre><code class="language-sh">jekt install --bin sample1
+jekt install --dry-run
+</code></pre>
+<p>Verify or refresh <code>Jekt.lock</code> during install:</p>
+<pre><code class="language-sh">jekt install --locked --prefix /usr/local
+jekt install --update-lock --prefix /usr/local
+</code></pre>
+<p>Uninstall from the default prefix or a staged prefix, optionally targeting a single binary:</p>
+<pre><code class="language-sh">jekt uninstall
+jekt uninstall --prefix /usr/local --destdir /tmp/stage
+jekt uninstall --bin sample1
+jekt uninstall --dry-run
+</code></pre>
+<h2 id="options-5"><a class="header" href="#options-5">Options</a></h2>
+<p>Unless marked otherwise, options apply to both <code>install</code> and <code>uninstall</code>.</p>
+<h3 id="--prefix-prefix"><a class="header" href="#--prefix-prefix"><code>--prefix &lt;PREFIX&gt;</code></a></h3>
+<p>Installation prefix. Default: <code>$HOME/.jekt</code>. Relative paths resolve against the current directory; missing or empty <code>HOME</code> without <code>--prefix</code> is an error.</p>
+<h3 id="--destdir-destdir"><a class="header" href="#--destdir-destdir"><code>--destdir &lt;DESTDIR&gt;</code></a></h3>
+<p>Staging directory prepended to the install prefix. When specified, it overrides the <code>DESTDIR</code> environment variable. Empty <code>DESTDIR</code> is ignored.</p>
+<h3 id="--bin-bin"><a class="header" href="#--bin-bin"><code>--bin &lt;BIN&gt;</code></a></h3>
+<p>Installs (<code>install</code>) or uninstalls (<code>uninstall</code>) only the specified binary target. An unknown name is an error (<code>Binary target '&lt;name&gt;' not found</code>).</p>
+<h3 id="--dry-run-2"><a class="header" href="#--dry-run-2"><code>--dry-run</code></a></h3>
+<p>Prints planned actions without writing or deleting files. For <code>install</code>, it also skips building and generation, and does not write <code>Jekt.lock</code> (unless <code>--locked</code> is passed, in which case the lockfile is validated read-only).</p>
+<h3 id="build-and-lock-options-install-only"><a class="header" href="#build-and-lock-options-install-only">Build and Lock Options (<code>install</code> only)</a></h3>
+<p><code>install</code> accepts the 10 common build and lock options from <a href="#generate--build--run"><code>generate</code> / <code>build</code> / <code>run</code></a>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Option</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>--release</code></td><td>Builds artifacts in release mode with optimizations.</td></tr>
+<tr><td><code>--profile &lt;PROFILE&gt;</code></td><td>Builds artifacts with the specified profile.</td></tr>
+<tr><td><code>--features &lt;FEATURES&gt;</code></td><td>Comma-separated list of features to activate.</td></tr>
+<tr><td><code>--no-default-features</code></td><td>Does not activate the <code>default</code> feature.</td></tr>
+<tr><td><code>--force</code></td><td>Forces regeneration of <code>build.ninja</code> and <code>compile_commands.json</code>.</td></tr>
+<tr><td><code>--pkgconf &lt;PKGCONF&gt;</code></td><td>Path or name of the <code>pkgconf</code> executable. Default: <code>pkgconf</code>.</td></tr>
+<tr><td><code>--cc &lt;CC&gt;</code></td><td>Path or name of the C compiler. Overrides <code>Jekt.toml</code> and <code>$CC</code>.</td></tr>
+<tr><td><code>--cxx &lt;CXX&gt;</code></td><td>Path or name of the C++ compiler. Overrides <code>Jekt.toml</code> and <code>$CXX</code>.</td></tr>
+<tr><td><code>--locked</code></td><td>Fails before building/installing if <code>Jekt.lock</code> is missing or out of date.</td></tr>
+<tr><td><code>--update-lock</code></td><td>Refreshes <code>Jekt.lock</code> before building/installing.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="notes-2"><a class="header" href="#notes-2">Notes</a></h2>
+<ul>
+<li><strong>Default profile and <code>PATH</code> warning:</strong> <code>install</code> builds the <code>release</code> profile by default for any prefix. After installing a binary, when no destdir is used and <code>--dry-run</code> is not set, Jekt warns if <code>&lt;prefix&gt;/bin</code> is not in <code>PATH</code>.</li>
+<li><strong>Header-only libraries and <code>.pc</code> export:</strong> <code>install</code> and <code>uninstall</code> support header-only library projects. The <code>.pc</code> file is installed to <code>&lt;prefix&gt;/lib/pkgconfig/&lt;name&gt;.pc</code>. Setting <code>export-pc = false</code> under <code>[lib]</code> skips <code>.pc</code> file generation and installation.</li>
+<li><strong><code>--dry-run</code> and <code>Jekt.lock</code>:</strong> <code>install --dry-run</code> does not create or update <code>Jekt.lock</code>; <code>--update-lock</code> is ignored in dry-run mode, while <code>--locked</code> still validates against the existing lockfile.</li>
+<li><strong>Idempotent and safe removal:</strong> <code>uninstall</code> is idempotent, prunes empty header subdirectories, and leaves unrelated files in non-empty subdirectories untouched.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="project-layout-and-outputs"><a class="header" href="#project-layout-and-outputs">Project Layout and Outputs</a></h1>
+<p>Jekt uses a convention-based layout similar to Cargo, keeping <code>Jekt.toml</code> small at the cost of fewer custom directory layouts.</p>
+<h2 id="source-layout"><a class="header" href="#source-layout">Source Layout</a></h2>
+<pre><code class="language-text">my-project/
+├── Jekt.toml
+├── Jekt.lock
+├── compile_commands.json   # symlink to the active profile
+├── src/
+├── include/
+│   └── my_project/
+├── examples/
+├── tests/
+└── target/
+    ├── dev/
+    └── release/
+</code></pre>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Path</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Jekt.toml</code></td><td>Project manifest (Cargo equivalent: <code>Cargo.toml</code>). See <a href="#manifest-reference-jekttoml">Manifest Reference</a>.</td></tr>
+<tr><td><code>Jekt.lock</code></td><td>Lockfile recording resolved <code>pkgconf</code> and workspace dependencies (Cargo equivalent: <code>Cargo.lock</code>).</td></tr>
+<tr><td><code>src/</code></td><td>Entry points and implementation files for binaries and libraries.</td></tr>
+<tr><td><code>include/</code></td><td>Public headers (typically under <code>include/&lt;name&gt;/</code>).</td></tr>
+<tr><td><code>examples/</code></td><td>Standalone example targets built with <code>--examples</code> / <code>--example</code> or run with <code>run --example</code>.</td></tr>
+<tr><td><code>tests/</code></td><td>Test targets built and executed by <code>jekt test</code> (optionally filtered with <code>--test &lt;NAME&gt;</code>).</td></tr>
+<tr><td><code>target/</code></td><td>Generated Ninja files, compilation databases, intermediate artifacts, and built binaries/libraries.</td></tr>
+<tr><td><code>compile_commands.json</code></td><td>Symlink pointing to the active profile’s compilation database for editor/LSP tooling.</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Source extensions:</strong> C++ templates use <code>.cc</code> and <code>.hh</code>; pure C and mixed templates also use C sources/headers.</li>
+<li><strong>Exclusions:</strong> Discovery always ignores components named <code>target</code>, <code>.git</code>, and <code>build</code>. <code>[build].exclude</code> adds project-relative POSIX globs:
+<ul>
+<li><code>*</code> matches zero or more characters other than <code>/</code>; <code>?</code> matches one such character.</li>
+<li><code>**/</code> matches zero or more directory levels; a standalone or trailing <code>**</code> matches any string including <code>/</code>.</li>
+<li>A trailing <code>/</code> matches a directory prefix and everything below it (<code>src/gen*/</code>).</li>
+<li>Patterns without a trailing <code>/</code> match the whole project-relative path (<code>build</code> does not match <code>src/builder.cc</code>).</li>
+<li><code>\</code> is normalized to <code>/</code>; repeated <code>/</code>, <code>.</code>, and leading <code>./</code> are removed; empty patterns and <code>.</code> are ignored.</li>
+</ul>
+</li>
+<li><strong>Qt Widgets assets:</strong> Header <code>moc</code>, inline <code>.moc</code>, <code>.ui</code>, and <code>.qrc</code> rules are covered in <a href="#qt-widgets-integration">Qt Widgets Integration</a>.</li>
+</ul>
+<h2 id="build-outputs"><a class="header" href="#build-outputs">Build Outputs</a></h2>
+<p>Each profile builds into its own directory under <code>target/&lt;profile&gt;/</code>, with the generated Ninja file at <code>target/&lt;profile&gt;/build.ninja</code>.</p>
+<ul>
+<li><strong><code>dev</code> (default):</strong> Used by <code>generate</code>, <code>build</code>, <code>run</code>, and <code>test</code> unless <code>--release</code> or <code>--profile &lt;PROFILE&gt;</code> is given (analogous to Cargo’s <code>target/debug/</code>).</li>
+<li><strong><code>release</code>:</strong> Used with <code>--release</code>, and by default for <code>jekt install</code> regardless of the chosen <code>--prefix</code>.</li>
+<li><strong>Custom profiles:</strong> Created under <code>target/&lt;profile&gt;/</code> when selected via <code>--profile &lt;PROFILE&gt;</code>.</li>
+</ul>
+<p>Key behaviors:</p>
+<ul>
+<li><strong>Generated files:</strong> Each active profile directory holds <code>build.ninja</code>, <code>compile_commands.json</code>, <code>.build_state</code>, compiled artifacts, and (for exportable libraries) generated <code>pkgconfig/&lt;name&gt;.pc</code> metadata. Workspace dependencies are included as <code>subninja</code> entries without duplicating diamond dependencies.</li>
+<li><strong><code>compile_commands.json</code> symlink:</strong> Updating or switching profiles refreshes the root symlink. If you replace it with a regular file, <code>jekt clean</code> leaves that regular file untouched (see <a href="#test--clean"><code>test</code> / <code>clean</code></a>).</li>
+<li><strong>State fingerprinting:</strong> Jekt caches project state (including inline and header <code>moc</code> graphs) so unchanged warm caches skip regeneration. Pass <code>--force</code> to regenerate unconditionally (see <a href="#generate--build--run"><code>generate</code> / <code>build</code> / <code>run</code></a>).</li>
+</ul>
+<h2 id="lockfile-jektlock"><a class="header" href="#lockfile-jektlock">Lockfile (<code>Jekt.lock</code>)</a></h2>
+<p><code>Jekt.lock</code> records resolved <code>pkgconf</code> dependencies and workspace path dependencies in a deterministic sorted order. Manual dependencies are omitted from the lockfile.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command / Mode</th><th>Behavior with <code>Jekt.lock</code></th></tr>
+</thead>
+<tbody>
+<tr><td>Default <code>generate</code> / <code>build</code> / <code>run</code> / <code>test</code> / <code>install</code></td><td>Creates or updates <code>Jekt.lock</code> when dependencies are queryable. If a dependency cannot be queried, skips creation (or warns and keeps an existing lockfile).</td></tr>
+<tr><td><code>--locked</code></td><td>Fails before generation/build/install if <code>Jekt.lock</code> is missing, out of date (<code>.pc</code> drift), or contains unqueryable dependencies.</td></tr>
+<tr><td><code>--update-lock</code></td><td>Refreshes <code>Jekt.lock</code> to match current <code>.pc</code> metadata; fails without writing if a dependency cannot be queried.</td></tr>
+<tr><td><code>install --dry-run</code></td><td>Leaves <code>Jekt.lock</code> untouched; with <code>--locked</code>, validates it read-only without writing.</td></tr>
+<tr><td><code>pkg-add</code> / <code>pkg-remove</code></td><td>Keep an existing <code>Jekt.lock</code> in sync (see <a href="#pkg-add--pkg-remove"><code>pkg-add</code> / <code>pkg-remove</code></a>).</td></tr>
+<tr><td>Read-only commands, <code>clean</code>, and <code>uninstall</code></td><td>Leave <code>Jekt.lock</code> untouched.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Workspace dependencies are locked before their first build.</p>
+<h2 id="install-layout-and-downstream-usage"><a class="header" href="#install-layout-and-downstream-usage">Install Layout and Downstream Usage</a></h2>
+<p>Running <code>jekt install</code> populates <code>&lt;PREFIX&gt;</code> (default: <code>$HOME/.jekt</code>, optionally staged under <code>--destdir</code>; see <a href="#install--uninstall"><code>install</code> / <code>uninstall</code></a>):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Subdirectory</th><th>Installed artifacts</th></tr>
+</thead>
+<tbody>
+<tr><td><code>&lt;PREFIX&gt;/bin/</code></td><td>Built binary targets</td></tr>
+<tr><td><code>&lt;PREFIX&gt;/lib/</code></td><td>Built library archives</td></tr>
+<tr><td><code>&lt;PREFIX&gt;/include/</code></td><td>Public project headers</td></tr>
+<tr><td><code>&lt;PREFIX&gt;/lib/pkgconfig/</code></td><td>Generated <code>&lt;name&gt;.pc</code> file (when <code>.pc</code> export is enabled, including header-only libraries)</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong><code>.pc</code> export rules:</strong> Library and hybrid projects generate and install a <code>.pc</code> file by default. Binary-only projects produce no <code>.pc</code> file. Setting <code>export-pc = false</code> under <code>[lib]</code> disables <code>.pc</code> generation, installation, and workspace path consumption.</li>
+<li><strong>Header-only libraries:</strong> Installed headers and <code>.pc</code> metadata work without a compiled archive; the <code>.pc</code> file still goes to <code>&lt;PREFIX&gt;/lib/pkgconfig/&lt;name&gt;.pc</code>.</li>
+<li><strong>Uninstall hygiene:</strong> <code>jekt uninstall</code> removes installed artifacts and empty header subdirectories while keeping the base directory skeleton and any unrelated files in non-empty subdirectories.</li>
+</ul>
+<p>To consume an installed library from another Jekt project or <code>pkgconf</code>, add its <code>pkgconfig</code> directory to <code>PKG_CONFIG_PATH</code>:</p>
+<pre><code class="language-sh">export PKG_CONFIG_PATH="$HOME/.jekt/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="manifest-reference-jekttoml"><a class="header" href="#manifest-reference-jekttoml">Manifest Reference (<code>Jekt.toml</code>)</a></h1>
+<p><code>Jekt.toml</code> is the manifest placed at the project root (analogous to <code>Cargo.toml</code>). Paths are relative to the project root unless otherwise stated.</p>
+<p>Minimal configuration:</p>
+<pre><code class="language-toml">[package]
+name = "myapp"
+</code></pre>
+<p>With only <code>name</code> specified, Jekt uses <code>version = "0.1.0"</code>, <code>std = "c++23"</code>, and <code>c-std = "c17"</code>.</p>
+<h2 id="package"><a class="header" href="#package"><code>[package]</code></a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type / default</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>name</code></td><td>string, required</td><td>Package name. Basis for library and default binary names.</td></tr>
+<tr><td><code>version</code></td><td>string, default <code>"0.1.0"</code></td><td>Used as <code>.pc</code> <code>Version</code>.</td></tr>
+<tr><td><code>std</code></td><td>string, default <code>"c++23"</code></td><td>Passes <code>-std=&lt;std&gt;</code> when compiling C++.</td></tr>
+<tr><td><code>c-std</code></td><td>string, default <code>"c17"</code></td><td>Passes <code>-std=&lt;c-std&gt;</code> when compiling C.</td></tr>
+<tr><td><code>description</code></td><td>string, optional</td><td><code>.pc</code> <code>Description</code>. Defaults to <code>Generated by Jekt for &lt;name&gt;</code> when omitted.</td></tr>
+<tr><td><code>license</code></td><td>string, optional</td><td>Accepted, currently unused by the build.</td></tr>
+<tr><td><code>authors</code></td><td>string array, optional</td><td>Accepted, currently unused by the build.</td></tr>
+<tr><td><code>default-run</code></td><td>string, optional</td><td>Target selected by <code>jekt run</code> when neither <code>--bin</code> nor <code>--example</code> is given.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="lib"><a class="header" href="#lib"><code>[lib]</code></a></h2>
+<p>A library target is enabled by an explicit <code>[lib]</code> table or the presence of <code>src/lib.*</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type / default</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>name</code></td><td>string, optional</td><td>Library base name. Defaults to <code>[package].name</code>.</td></tr>
+<tr><td><code>kind</code></td><td>string, default <code>"static"</code></td><td><code>"static"</code>: <code>target/&lt;profile&gt;/lib&lt;name&gt;.a</code>; <code>"shared"</code>: <code>target/&lt;profile&gt;/lib&lt;name&gt;.so</code> (<code>-fPIC</code> and <code>-shared</code>); <code>"header-only"</code>: no library binary.</td></tr>
+<tr><td><code>export-pc</code></td><td>bool, default <code>true</code></td><td>Whether to generate and install a <code>.pc</code> file when a library target exists.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Effective <code>export-pc</code> defaults:</p>
+<ul>
+<li>No library target (binary-only): always <code>false</code></li>
+<li><code>src/lib.*</code> exists without <code>[lib]</code>: <code>true</code> (<code>LibConfig::default()</code> sets <code>kind = "static"</code> and <code>export-pc = true</code>)</li>
+<li><code>[lib]</code> omits <code>export-pc</code>: <code>true</code></li>
+<li><code>[lib]</code> sets <code>export-pc = false</code>: <code>false</code></li>
+</ul>
+<p>See <a href="#project-layout-and-outputs">Project Layout and Outputs</a> for <code>.pc</code> output paths and downstream <code>PKG_CONFIG_PATH</code> usage.</p>
+<h2 id="bin--example--test"><a class="header" href="#bin--example--test"><code>[[bin]]</code> / <code>[[example]]</code> / <code>[[test]]</code></a></h2>
+<p><code>[[bin]]</code> declares an explicit binary target:</p>
+<pre><code class="language-toml">[[bin]]
+name = "tool"
+path = "src/tool.cc"
+cflags = []
+cxxflags = []
+ldflags = []
+</code></pre>
+<ul>
+<li><code>name</code> and <code>path</code> are required. <code>cflags</code>, <code>cxxflags</code>, and <code>ldflags</code> are optional (default empty arrays).</li>
+<li>Output is <code>target/&lt;profile&gt;/&lt;name&gt;</code>.</li>
+<li>If <code>[[bin]]</code> is absent or empty, <code>src/main.*</code> becomes a default binary named <code>[package].name</code>.</li>
+<li>Sources directly under <code>src/bin/*</code> always become convention binaries named by their file stem.</li>
+</ul>
+<p><code>[[example]]</code> and <code>[[test]]</code> require <code>name</code> and <code>path</code>:</p>
+<ul>
+<li>An explicit entry with the same name as an auto-discovered example or test takes precedence.</li>
+<li>Outputs are <code>target/&lt;profile&gt;/examples/&lt;name&gt;</code> and <code>target/&lt;profile&gt;/tests/&lt;name&gt;</code>.</li>
+</ul>
+<h2 id="build"><a class="header" href="#build"><code>[build]</code></a></h2>
+<p>All fields are optional.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type / default</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>werror</code></td><td>bool, default <code>false</code></td><td>Adds <code>-Werror</code>.</td></tr>
+<tr><td><code>pedantic</code></td><td>bool, default <code>false</code></td><td>Adds <code>-Wpedantic</code>.</td></tr>
+<tr><td><code>cflags</code>, <code>cxxflags</code>, <code>ldflags</code></td><td>string arrays, default empty</td><td>Appended to global flags.</td></tr>
+<tr><td><code>defines</code></td><td>table <code>string -&gt; string</code></td><td>Emits <code>-D&lt;key&gt;</code> when empty, otherwise <code>-D&lt;key&gt;=&lt;value&gt;</code>.</td></tr>
+<tr><td><code>include-dirs</code></td><td>string array</td><td>Resolved relative to the project root; adds <code>-I&lt;path&gt;</code>.</td></tr>
+<tr><td><code>exclude</code></td><td>string array</td><td>Project-relative POSIX globs (see <a href="#source-layout">Project Layout and Outputs</a>).</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="toolchain"><a class="header" href="#toolchain"><code>[toolchain]</code></a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type / default</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>cc</code></td><td>string, optional</td><td>C compiler. Precedence: CLI <code>--cc</code> &gt; this value &gt; <code>$CC</code> &gt; <code>gcc</code>.</td></tr>
+<tr><td><code>cxx</code></td><td>string, optional</td><td>C++ compiler. Precedence: CLI <code>--cxx</code> &gt; this value &gt; <code>$CXX</code> &gt; <code>g++</code>.</td></tr>
+<tr><td><code>ar</code></td><td>string, optional</td><td>Archiver. Explicit value wins; with LTO and no explicit value, Jekt probes <code>gcc-ar</code> / <code>llvm-ar</code> by compiler family and falls back to <code>ar</code>.</td></tr>
+<tr><td><code>linker</code></td><td>string, optional</td><td>Values starting with <code>-</code> pass through as flags; otherwise <code>-fuse-ld=&lt;linker&gt;</code>.</td></tr>
+<tr><td><code>pkgconf</code></td><td>string, optional</td><td><code>pkgconf</code> executable used by <code>pkg-*</code> / <code>pkg-add</code> commands. Precedence on <code>pkg-*</code>: CLI <code>--pkgconf</code> &gt; this value &gt; <code>pkgconf</code>. Build commands (<code>generate</code>, <code>build</code>, <code>run</code>, <code>test</code>, <code>install</code>) use the CLI <code>--pkgconf</code> value only (default <code>pkgconf</code>) and do not read this key.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="qt"><a class="header" href="#qt"><code>[qt]</code></a></h2>
+<p>Configures Qt Widgets code generation (<code>moc</code>, <code>uic</code>, <code>rcc</code>). Qt Quick / QML is not supported.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type / default</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>enabled</code></td><td>bool, default <code>true</code></td><td><code>false</code> disables Qt tool discovery and code generation.</td></tr>
+<tr><td><code>version</code></td><td>string, default <code>"6"</code></td><td><code>"5"</code> or <code>"6"</code>.</td></tr>
+<tr><td><code>modules</code></td><td>string array, default <code>["Widgets"]</code></td><td>Each element adds a <code>Qt&lt;version&gt;&lt;module&gt;</code> dependency.</td></tr>
+</tbody>
+</table>
+</div>
+<p>When <code>[qt]</code> is omitted, Qt Widgets is auto-detected if dependency keys start with <code>Qt5*</code> or <code>Qt6*</code>: if at least one <code>Qt5*</code> key exists, <code>version</code> is <code>"5"</code>, otherwise <code>"6"</code>, with empty <code>modules</code> (<code>[]</code>). See <a href="#qt-widgets-integration">Qt Widgets Integration</a>.</p>
+<h2 id="dependency-tables"><a class="header" href="#dependency-tables">Dependency Tables</a></h2>
+<p>The four tables are <code>[dependencies]</code>, <code>[private-dependencies]</code>, <code>[workspace-dependencies]</code>, and <code>[dev-dependencies]</code>. Each entry is either a version requirement string or an inline table.</p>
+<pre><code class="language-toml">[dependencies]
+zlib = "&gt;= 1.2"
+fmt = { version = "&gt;= 11.0", modules = ["fmt"], optional = false }
+manual = { pkgconf = false, cflags = ["-DMANUAL=1"], libs = ["-lm"] }
+
+[workspace-dependencies]
+mylib = { path = "../mylib" }
+</code></pre>
+<p>Inline table fields:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type / default</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>version</code></td><td>string, optional</td><td>Omitted or empty means unconstrained.</td></tr>
+<tr><td><code>modules</code></td><td>string array, default empty</td><td>When non-empty, queries these module names from <code>pkgconf</code> instead of the dependency key.</td></tr>
+<tr><td><code>optional</code></td><td>bool, default <code>false</code></td><td>In <code>[dependencies]</code> / <code>[private-dependencies]</code>, disabled until enabled by a feature.</td></tr>
+<tr><td><code>path</code></td><td>string, optional</td><td>Relative path for workspace dependencies. Only entries with <code>path</code> are generated recursively.</td></tr>
+<tr><td><code>pkgconf</code></td><td>bool, default <code>true</code></td><td>When <code>false</code>, skips <code>pkgconf</code> and uses only <code>cflags</code> / <code>libs</code>.</td></tr>
+<tr><td><code>cflags</code>, <code>libs</code></td><td>string arrays, default empty</td><td>Appended after <code>pkgconf</code> output (the sole flags when <code>pkgconf = false</code>).</td></tr>
+</tbody>
+</table>
+</div>
+<p>Table roles:</p>
+<ul>
+<li><code>[dependencies]</code>: Public dependencies. Applied to compilation/linking and <code>.pc</code> <code>Requires</code>.</li>
+<li><code>[private-dependencies]</code>: Private dependencies. Applied to compilation/linking and <code>.pc</code> <code>Requires.private</code>.</li>
+<li><code>[workspace-dependencies]</code>: Recursively generates local projects with <code>path</code>; library outputs are order-only dependencies. Entries without <code>path</code> are ignored.</li>
+<li><code>[dev-dependencies]</code>: Resolved with static link flags and added only to example/test include and link flags. Not exported in <code>.pc</code>.</li>
+</ul>
+<h3 id="version-requirement-translation"><a class="header" href="#version-requirement-translation">Version Requirement Translation</a></h3>
+<ul>
+<li>Empty string or omitted: unconstrained.</li>
+<li><code>"*"</code>: not special-cased; becomes <code>= *</code>.</li>
+<li>Each comma-separated clause:
+<ul>
+<li><code>^&lt;ver&gt;</code>: emits <code>&gt;= &lt;ver&gt;</code> and an upper bound (<code>&lt; (major+1).0.0</code> when <code>major &gt; 0</code>, or <code>&lt; 0.(minor+1).0</code> when <code>major == 0</code>).</li>
+<li><code>&gt;=</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>=</code>: keeps the same operator and value.</li>
+<li>Any other value: emits <code>= &lt;value&gt;</code>.</li>
+</ul>
+</li>
+</ul>
+<p>For lookup, locking, and CLI editing, see <a href="#pkg-list--pkg-search--pkg-info"><code>pkg-list</code> / <code>pkg-search</code> / <code>pkg-info</code></a>, <a href="#pkg-add--pkg-remove"><code>pkg-add</code> / <code>pkg-remove</code></a>, and <a href="#project-layout-and-outputs">Project Layout and Outputs</a>. Some versions of <code>pkgconf</code> fail silently on 1-character <code>.pc</code> module names; see <a href="#troubleshooting">Troubleshooting</a>.</p>
+<h2 id="features-1"><a class="header" href="#features-1"><code>[features]</code></a></h2>
+<pre><code class="language-toml">[features]
+default = ["extra"]
+extra = ["zlib"]
+
+[dependencies]
+zlib = { version = "&gt;= 1.2", optional = true }
+</code></pre>
+<ul>
+<li><code>default</code> is enabled automatically unless <code>--no-default-features</code> is passed.</li>
+<li><code>--features a,b</code> takes a comma-separated list.</li>
+<li>Each item in an enabled feature expands as another feature if <code>[features]</code> has a key with that name; otherwise it enables the same-named optional dependency in <code>[dependencies]</code> or <code>[private-dependencies]</code>.</li>
+<li>Each active feature defines <code>-DFEATURE_&lt;normalized-name&gt;=1</code>, uppercasing ASCII alphanumeric characters and replacing other characters with <code>_</code>.</li>
+</ul>
+<h2 id="profilename"><a class="header" href="#profilename"><code>[profile.&lt;name&gt;]</code></a></h2>
+<ul>
+<li>Profiles are selected with <code>--profile &lt;name&gt;</code> (default <code>dev</code>). <code>--release</code> selects <code>release</code> and takes precedence over <code>--profile</code>.</li>
+<li>Built-in defaults:
+<ul>
+<li><code>release</code>: <code>opt-level = 3</code>, <code>debug = false</code>, <code>defines = ["NDEBUG"]</code></li>
+<li>Any other profile: <code>opt-level = 0</code>, <code>debug = true</code>, <code>defines = []</code></li>
+</ul>
+</li>
+<li>A <code>[profile.&lt;name&gt;]</code> table inherits the built-in defaults for omitted fields. Explicitly supplied values, including <code>defines = []</code> or <code>opt-level = 0</code>, override the defaults. For example, <code>[profile.release]</code> with only <code>lto = true</code> keeps <code>-O3</code>, no <code>-g</code>, and <code>-DNDEBUG</code>.</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type / default</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>opt-level</code></td><td>integer or string</td><td><code>-O&lt;n&gt;</code> or <code>-O&lt;s&gt;</code>; inherits <code>3</code> for <code>release</code> and <code>0</code> otherwise when omitted.</td></tr>
+<tr><td><code>debug</code></td><td>bool, optional</td><td><code>true</code> adds <code>-g</code>; inherits <code>false</code> for <code>release</code> and <code>true</code> otherwise when omitted.</td></tr>
+<tr><td><code>sanitizers</code></td><td>string array, default empty</td><td>Adds <code>-fsanitize=&lt;value&gt;</code> to compilation and linking.</td></tr>
+<tr><td><code>lto</code></td><td>bool or string</td><td><code>false</code> / <code>"off"</code> / <code>"false"</code> disables; <code>true</code> emits <code>-flto</code>; <code>"thin"</code> emits <code>-flto=thin</code> on Clang and falls back to <code>-flto</code> with a warning on GCC (see <a href="#troubleshooting">Troubleshooting</a>); <code>"auto"</code> emits <code>-flto</code> on Clang and <code>-flto=auto</code> on GCC; any other string emits <code>-flto</code>.</td></tr>
+<tr><td><code>strip</code></td><td>bool, default <code>false</code></td><td><code>-Wl,--strip-all</code>.</td></tr>
+<tr><td><code>rpath</code></td><td>bool, default <code>false</code></td><td><code>-Wl,-rpath,$ORIGIN</code> (escaped as <code>$$ORIGIN</code> in Ninja).</td></tr>
+<tr><td><code>defines</code></td><td>string array</td><td>Each item adds <code>-D&lt;item&gt;</code>; inherits <code>["NDEBUG"]</code> for <code>release</code> and <code>[]</code> otherwise when omitted.</td></tr>
+<tr><td><code>cflags</code>, <code>cxxflags</code>, <code>ldflags</code></td><td>string arrays, default empty</td><td>Appended to global flags.</td></tr>
+</tbody>
+</table>
+</div>
+<p>See <a href="#build-outputs">Project Layout and Outputs</a> for <code>target/&lt;profile&gt;/</code> layout and <a href="#test--clean"><code>test</code> / <code>clean</code></a> for profile name validation rules on <code>jekt clean --profile</code>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="qt-widgets-integration"><a class="header" href="#qt-widgets-integration">Qt Widgets Integration</a></h1>
+<p>Jekt builds <strong>Qt Widgets</strong> code-generation rules for <strong>Qt 5</strong> and <strong>Qt 6</strong> using Qt’s <code>moc</code>, <code>uic</code>, and <code>rcc</code> together with Qt <code>.pc</code> files from <code>pkgconf</code>. The implementation is split between <code>src/qt.rs</code> (detection and planning) and <code>src/ninja_qt.rs</code> (rule and edge emission).</p>
+<p>Qt Quick / QML is not supported: <code>.qml</code> files are not discovered, <code>QML_ELEMENT</code> and related macros are not detected, and <code>qmltyperegistrar</code> / <code>qmlcachegen</code> are not invoked. <code>Qt6Quick</code> / <code>Qt6Qml</code> can still be listed as ordinary <code>pkgconf</code> dependencies, but QML compilation and registration are left to the user.</p>
+<h2 id="verification-status"><a class="header" href="#verification-status">Verification Status</a></h2>
+<ul>
+<li><code>tests/qt6_widgets.rs</code> builds and runs a minimal Qt 6 Widgets application offscreen and passes locally on Arch Linux (Qt 6.12.1). On Debian stable with Qt 5.15.15 and Qt 6.8.2 installed side by side (<code>pkgconf 1.8.1</code>, <code>rustc 1.101.0</code>, <code>/usr/lib/qt6/libexec</code>), the full 148-test suite (63 unit + 85 integration) and <code>cargo clippy --all-targets --locked -- -D warnings</code> pass; <code>tests/qt6_widgets.rs</code> and <code>tests/qt_inline_moc.rs</code> run offscreen with no <code>SKIP</code>.</li>
+<li><code>.github/workflows/ci.yml</code> configures a dedicated Ubuntu <code>qt6-widgets</code> job; its first live run is pending.</li>
+</ul>
+<h2 id="development-packages-and-quick-setup"><a class="header" href="#development-packages-and-quick-setup">Development Packages and Quick Setup</a></h2>
+<p>Make sure the Qt development headers and tools (<code>moc</code>, <code>uic</code>, <code>rcc</code>) are installed:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Distribution</th><th>Qt 5</th><th>Qt 6</th></tr>
+</thead>
+<tbody>
+<tr><td>Arch Linux</td><td><code>qt5-base</code></td><td><code>qt6-base</code></td></tr>
+<tr><td>Debian / Ubuntu</td><td><code>qtbase5-dev</code>, <code>qtbase5-dev-tools</code></td><td><code>qt6-base-dev</code>, <code>qt6-base-dev-tools</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>On Debian / Ubuntu, <code>moc</code>, <code>uic</code>, and <code>rcc</code> are packaged separately in <code>qtbase5-dev-tools</code> / <code>qt6-base-dev-tools</code>. If tools are missing or mixed Qt 5 / Qt 6 versions conflict, see <a href="#troubleshooting">Troubleshooting</a>.</p>
+<p>To scaffold a new Qt Widgets project, pick one of the four templates (see <a href="#new--init"><code>new</code> / <code>init</code></a>):</p>
+<pre><code class="language-sh">jekt new my-app -t qt6-app
+jekt new my-lib -t qt6-lib
+jekt new legacy-app -t qt5-app
+jekt new legacy-lib -t qt5-lib
+</code></pre>
+<h2 id="enabling-qt-widgets"><a class="header" href="#enabling-qt-widgets">Enabling Qt Widgets</a></h2>
+<ul>
+<li>Writing an explicit <code>[qt]</code> table enables Qt Widgets tool discovery (<code>moc</code>, <code>uic</code>, <code>rcc</code>). Defaults are <code>enabled = true</code>, <code>version = "6"</code>, and <code>modules = ["Widgets"]</code>. Each module adds a dependency named <code>Qt&lt;version&gt;&lt;module&gt;</code>.</li>
+<li>If <code>[qt]</code> is absent and any key in <code>[dependencies]</code> or <code>[private-dependencies]</code> starts with <code>Qt5</code> or <code>Qt6</code>, Qt is auto-detected:
+<ul>
+<li>If at least one <code>Qt5*</code> dependency exists, <code>version = "5"</code>; otherwise <code>"6"</code>.</li>
+<li>Auto-detected <code>modules</code> is empty (<code>[]</code>), so existing dependency keys are used as-is.</li>
+</ul>
+</li>
+<li>Setting <code>[qt].enabled = false</code> disables Qt tool discovery and generation.</li>
+<li>When both Qt 5 and Qt 6 are installed, pin <code>version = "6"</code> (or <code>"5"</code>) explicitly in <code>[qt]</code> if auto-detection does not match what you want.</li>
+</ul>
+<p>See <a href="#qt">Manifest Reference (<code>[qt]</code>)</a> for the full schema. Adding or removing Qt module dependencies with <a href="#pkg-add--pkg-remove"><code>pkg-add</code> / <code>pkg-remove</code></a> prints a warning or hint when <code>[qt]</code> settings may need attention.</p>
+<h2 id="tool-discovery"><a class="header" href="#tool-discovery">Tool Discovery</a></h2>
+<p><code>moc</code>, <code>uic</code>, and <code>rcc</code> are resolved in this order:</p>
+<ol>
+<li>Query <code>libexecdir</code>, <code>host_bins</code>, and <code>bindir</code> from <code>pkgconf --variable=&lt;var&gt; Qt&lt;version&gt;Core</code>.</li>
+<li>Check those candidate directories for executable files.</li>
+<li>Search <code>$PATH</code> for <code>&lt;tool&gt;-qt&lt;version&gt;</code>, then <code>&lt;tool&gt;</code> (without invoking external <code>which</code>).</li>
+</ol>
+<p>Tool lookup does not append <code>.exe</code> and relies on <code>Qt&lt;version&gt;Core.pc</code> variables or <code>$PATH</code>; see <a href="#limitations-and-roadmap">Limitations and Roadmap</a> for Windows notes. If a tool is missing, Jekt reports an error such as <code>Could not find Qt5 'moc' ...</code>.</p>
+<h2 id="header-moc"><a class="header" href="#header-moc">Header MOC</a></h2>
+<ul>
+<li>Jekt scans headers under <code>src/</code> and <code>include/</code> and registers headers containing Qt macros in <code>moc_headers</code>.</li>
+<li>Macro detection uses a lexer that ignores comments, string literals, character literals, and C++ raw string literals:
+<ul>
+<li>Recognized exact identifiers are <code>Q_OBJECT</code>, <code>Q_GADGET</code>, <code>Q_NAMESPACE</code>, and <code>Q_NAMESPACE_EXPORT</code>.</li>
+<li><code>MY_Q_OBJECT</code>, <code>Q_OBJECT_FAKE</code>, comments, strings, and raw strings are not detected.</li>
+<li>C++ raw strings support <code>R"</code>, <code>u8R"</code>, <code>uR"</code>, <code>UR"</code>, and <code>LR"</code>. The character immediately before the prefix must not be an identifier character, and delimiters are 0 to 16 characters before <code>(</code> excluding whitespace, <code>\</code>, and <code>)</code>.</li>
+<li><code>#if 0</code> and <code>#ifdef</code> are not evaluated; macros inside disabled preprocessor regions are still detected.</li>
+</ul>
+</li>
+<li><code>moc_headers</code> is sorted and deduplicated.</li>
+<li>Standard header MOC output is <code>target/&lt;profile&gt;/qt/moc/moc_&lt;flat_id&gt;.cc</code>, compiled to <code>target/&lt;profile&gt;/obj/&lt;package&gt;/qt_moc/moc_&lt;flat_id&gt;.o</code>. <code>flat_id</code> is the project-relative path without its extension, with <code>/</code>, <code>\</code>, and <code>-</code> replaced by <code>_</code>.</li>
+</ul>
+<h2 id="ui-and-qrc"><a class="header" href="#ui-and-qrc"><code>.ui</code> and <code>.qrc</code></a></h2>
+<ul>
+<li>Inputs are <code>.ui</code> and <code>.qrc</code> files under <code>src/</code>, <code>ui/</code>, and <code>resources/</code>. Only <code>.ui</code> and <code>.qrc</code> are scanned; <code>.qml</code> is ignored.</li>
+<li><code>.ui</code> files generate <code>target/&lt;profile&gt;/qt/ui/ui_&lt;stem&gt;.h</code> via <code>qt_uic_&lt;prefix&gt;</code>, and <code>-I&lt;qt/ui&gt;</code> is added when Qt and <code>.ui</code> files are present.</li>
+<li><code>.qrc</code> files generate <code>target/&lt;profile&gt;/qt/rcc/qrc_&lt;flat_id&gt;.cc</code> via <code>qt_rcc_&lt;prefix&gt;</code>, compiled to <code>target/&lt;profile&gt;/obj/&lt;package&gt;/qt_rcc/qrc_&lt;flat_id&gt;.o</code>. The <code>.qrc</code> file is passed to <code>rcc</code> as-is; <code>.qml</code> files referenced by it are not discovered or processed separately.</li>
+<li>Generated UI headers are attached to affected compilation edges as order-only dependency <code>|| ui_*.h</code>. Header MOC and RCC compilation edges receive the same order-only dependency.</li>
+</ul>
+<h2 id="inline-stemmoc"><a class="header" href="#inline-stemmoc">Inline <code>&lt;stem&gt;.moc</code></a></h2>
+<p>Jekt generates inline MOC when a source file itself contains a macro such as <code>Q_OBJECT</code> and includes a <code>.moc</code> file with the same stem:</p>
+<pre><code class="language-cpp">// src/widget.cpp
+#include "widget.hh"
+
+class Local : public QObject {
+  Q_OBJECT
+public:
+  Local() = default;
+};
+
+#include "widget.moc"
+</code></pre>
+<ul>
+<li>Scanned sources are C++ files under <code>src/</code> (including files directly under <code>src/bin/*</code> and <code>src/main.*</code>), <code>examples/&lt;name&gt;.&lt;ext&gt;</code> / <code>examples/&lt;name&gt;/main.&lt;ext&gt;</code>, and recursive sources under <code>tests/</code>. <code>.c</code> files are excluded.</li>
+<li>Explicit <code>[[bin]]</code> sources located outside <code>src/</code>, and files nested under <code>examples/&lt;name&gt;/</code> other than <code>main.*</code>, are not scanned for inline <code>.moc</code>.</li>
+<li>The only recognized include is the quoted form <code>#include "&lt;source-stem&gt;.moc"</code> (whitespace after <code>#</code> and around <code>include</code> is accepted). <code>&lt;...&gt;</code>, <code>.moc</code> paths with directories, and <code>moc_&lt;stem&gt;.cpp</code> are not handled by <code>detect_inline_moc</code>.</li>
+<li>Output is written to <code>target/&lt;profile&gt;/qt/moc_inline/&lt;source_flat_id&gt;/&lt;stem&gt;.moc</code>. Jekt does not emit a separate compilation edge or <code>.o</code> for the generated <code>.moc</code>.</li>
+<li>The owning source’s compilation edge receives implicit dependency <code>| &lt;moc_out&gt;</code>; when UI dependencies exist, the order is <code>| &lt;moc_out&gt; || &lt;ui_headers&gt;</code>. Outputs are sorted and deduplicated.</li>
+<li>Exactly one <code>-I&lt;source_moc_dir&gt;</code> is added to the source compilation edge. <code>src_sources</code> and binaries build on <code>includes</code>; <code>examples/</code> and <code>tests/</code> build on <code>dev_includes</code>. The global <code>includes</code> / <code>dev_includes</code> variables themselves are unchanged.</li>
+<li>In <code>compile_commands.json</code>, the source compilation entry reflects <code>-I&lt;source_moc_dir&gt;</code>, while the <code>.moc</code> file does not appear as a standalone translation unit.</li>
+</ul>
+<h2 id="header-moc-inlining-with-include-moc_stemcpp"><a class="header" href="#header-moc-inlining-with-include-moc_stemcpp">Header MOC Inlining with <code>#include "moc_&lt;stem&gt;.cpp"</code></a></h2>
+<p>A shared <code>src/</code> implementation file can include the generated MOC for a project header directly (useful for Pimpl patterns):</p>
+<pre><code class="language-cpp">// src/widget.h
+#pragma once
+#include &lt;QObject&gt;
+#include &lt;memory&gt;
+
+class WidgetPrivate;
+
+class Widget : public QObject {
+  Q_OBJECT
+public:
+  explicit Widget(QObject *parent = nullptr);
+  ~Widget();
+  int value() const;
+
+private:
+  std::unique_ptr&lt;WidgetPrivate&gt; d;
+};
+</code></pre>
+<pre><code class="language-cpp">// src/widget.cpp
+#include "widget.h"
+
+class WidgetPrivate {
+public:
+  int value = 42;
+};
+
+Widget::Widget(QObject *parent)
+  : QObject(parent), d(std::make_unique&lt;WidgetPrivate&gt;()) {}
+Widget::~Widget() = default;
+int Widget::value() const { return d-&gt;value; }
+
+#include "moc_widget.cpp"
+</code></pre>
+<h3 id="detection-and-path-normalization"><a class="header" href="#detection-and-path-normalization">Detection and Path Normalization</a></h3>
+<ul>
+<li>Only quoted <code>#include "..."</code> directives are considered; <code>&lt;...&gt;</code> is ignored.</li>
+<li><code>\</code> is normalized to <code>/</code>, and <code>.</code> / <code>..</code> are collapsed safely. Paths escaping the project root or containing empty segments are rejected.</li>
+<li>Only final file names matching <code>moc_&lt;non-empty-stem&gt;.cpp</code> are accepted. <code>moc_.cpp</code>, <code>my_moc_foo.cpp</code>, and <code>moc_foo.cc</code> are ignored.</li>
+<li>Results are sorted and deduplicated.</li>
+</ul>
+<h3 id="resolution-rules"><a class="header" href="#resolution-rules">Resolution Rules</a></h3>
+<p><code>plan_header_moc_inlines</code> resolves against <code>moc_headers</code> as follows:</p>
+<ul>
+<li><strong>With a directory</strong> (such as <code>sub/moc_widget.cpp</code>): looks for headers whose normalized path without extension matches <code>&lt;includer_dir&gt;/&lt;dir&gt;/&lt;stem&gt;</code>, <code>src/&lt;dir&gt;/&lt;stem&gt;</code>, <code>include/&lt;dir&gt;/&lt;stem&gt;</code>, or project-root <code>&lt;dir&gt;/&lt;stem&gt;</code>.</li>
+<li><strong>Without a directory</strong> (<code>moc_widget.cpp</code>): prefers headers in the same directory as the including source; if none exist, searches all <code>moc_headers</code> for the same header stem.</li>
+</ul>
+<h3 id="errors-and-warnings"><a class="header" href="#errors-and-warnings">Errors and Warnings</a></h3>
+<ul>
+<li>Two or more matching candidates produce an ambiguity error listing the candidates (for example, <code>Ambiguous header MOC include ...</code>).</li>
+<li>Two different shared <code>src/</code> sources inlining the same header produce a duplicate error naming the header and both sources.</li>
+<li>Inlining from binary entries (sources in <code>bin_entry_set</code>, such as <code>[[bin]]</code> and direct <code>src/bin/*</code> convention binaries), <code>examples/</code>, or <code>tests/</code> is an error. Nested shared sources under <code>src/bin/</code>, such as <code>src/bin/sub/*.cpp</code>, are allowed.</li>
+<li>If no <code>moc_headers</code> match exists but a matching non-Qt header exists under <code>src/</code> or <code>include/</code>, Jekt prints a warning and leaves the include to the compiler.</li>
+<li>If no matching header exists at all, Jekt passes the include through silently to the compiler.</li>
+</ul>
+<h3 id="generation-and-suppression"><a class="header" href="#generation-and-suppression">Generation and Suppression</a></h3>
+<ul>
+<li>For inlined headers, the normal <code>target/&lt;profile&gt;/qt/moc/moc_&lt;flat_id&gt;.cc</code> generation and addition to <code>extra_qt_objs</code> are suppressed.</li>
+<li>Inline output is generated at <code>target/&lt;profile&gt;/qt/moc_inline/&lt;source_flat_id&gt;/&lt;included&gt;</code> via <code>build ...: qt_moc_&lt;prefix&gt; &lt;header&gt;</code>.</li>
+<li>The owning source’s compilation edge receives sorted/deduplicated implicit dependencies <code>| &lt;out1&gt; &lt;out2&gt;</code> for all assigned outputs, followed by <code>|| &lt;ui_headers&gt;</code> when UI dependencies exist. Exactly one <code>-I&lt;source_moc_dir&gt;</code> is added.</li>
+<li>Inlined <code>moc_*.cpp</code> files are not emitted as standalone translation units in <code>compile_commands.json</code>.</li>
+<li>Generated header MOC files include the header itself, so headers must use <code>#pragma once</code> or an include guard.</li>
+</ul>
+<h2 id="known-limitations"><a class="header" href="#known-limitations">Known Limitations</a></h2>
+<p>See <a href="#troubleshooting">Troubleshooting</a> for missing-tool and mixed Qt 5 / Qt 6 setup issues, and <a href="#limitations-and-roadmap">Limitations and Roadmap</a> for <code>qt_moc</code> limitations, non-goals, and Windows notes.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="troubleshooting"><a class="header" href="#troubleshooting">Troubleshooting</a></h1>
+<p>Common errors, warnings, and diagnostic checks when working with Jekt. For structural constraints and unimplemented features, see <a href="#limitations-and-roadmap">Limitations and Roadmap</a>.</p>
+<h2 id="package-not-found-by-pkgconf"><a class="header" href="#package-not-found-by-pkgconf">Package Not Found by <code>pkgconf</code></a></h2>
+<p>Typical errors:</p>
+<pre><code class="language-text">Package 'zlib' not found by pkgconf
+Failed to resolve dependency 'zlib &gt;= 1.2':
+</code></pre>
+<p>Checks and fixes:</p>
+<ol>
+<li>Verify the package directly with <code>pkgconf --exists zlib</code> or <code>jekt pkg-info zlib</code>.</li>
+<li>If the <code>.pc</code> file lives in a custom directory, pass <code>--with-path</code> or specify a different executable with <code>--pkgconf</code>:</li>
+</ol>
+<pre><code class="language-sh">jekt pkg-info zlib --with-path /path/to/pkgconfig
+jekt build --pkgconf pkg-config
+</code></pre>
+<ol start="3">
+<li>Set <code>PKG_CONFIG_PATH</code> in the environment before running <code>jekt build</code>.</li>
+<li>For <code>pkg-*</code> commands (<code>pkg-list</code>, <code>pkg-search</code>, <code>pkg-info</code>, <code>pkg-add</code>), Jekt resolves the executable as CLI <code>--pkgconf</code> &gt; <code>[toolchain].pkgconf</code> in <code>Jekt.toml</code> &gt; <code>pkgconf</code>. Build commands (<code>generate</code>, <code>build</code>, <code>run</code>, <code>test</code>, <code>install</code>) use only the CLI <code>--pkgconf</code> value (default <code>pkgconf</code>) and do not read <code>[toolchain].pkgconf</code>.</li>
+</ol>
+<h3 id="1-character-module-names"><a class="header" href="#1-character-module-names">1-Character Module Names</a></h3>
+<p>Some versions of <code>pkgconf</code> fail silently (exit status 1 with empty output) when querying a 1-character <code>.pc</code> module name (for example, <code>c.pc</code>). Use module names with 2 or more characters. When <code>pkgconf</code> fails with empty output for a 1-character target, Jekt prints a hint pointing this out.</p>
+<h2 id="jektlock-unresolved-dependency-errors"><a class="header" href="#jektlock-unresolved-dependency-errors"><code>Jekt.lock</code> Unresolved Dependency Errors</a></h2>
+<pre><code class="language-text">Cannot update Jekt.lock: dependency resolution was incomplete.
+Unqueryable pkgconf dependencies:
+- alpha: Package 'alpha' not found by pkgconf
+Jekt.lock was not written or updated.
+</code></pre>
+<ul>
+<li>Under <code>--locked</code> or <code>--update-lock</code>, any unresolved dependency fails without modifying <code>Jekt.lock</code>.</li>
+<li>Install the missing <code>.pc</code> file or fix <code>--pkgconf</code> / <code>PKG_CONFIG_PATH</code>, then run <code>jekt generate --update-lock</code>.</li>
+<li>In default mode, Jekt only warns: if no lockfile exists, it skips creating an incomplete file; if a lockfile exists, it prints drift and preserves the existing file.</li>
+<li>Adding epoch-style or date-based versions via <code>pkg-add</code> writes an unconstrained requirement (<code>""</code>). Edit <code>Jekt.toml</code> directly if needed.</li>
+</ul>
+<h2 id="--locked-fails"><a class="header" href="#--locked-fails"><code>--locked</code> Fails</a></h2>
+<ul>
+<li>If <code>Jekt.lock</code> is missing, create it with <code>jekt generate --update-lock</code>.</li>
+<li>If versions or <code>Requires</code> changed in <code>pkgconf</code>, inspect the changes and refresh with <code>jekt generate --update-lock</code>.</li>
+<li>Adding or removing dependencies changes <code>Jekt.lock</code> as well. <code>pkg-add</code> and <code>pkg-remove</code> sync an existing lockfile, but <code>--no-verify</code> and <code>--dry-run</code> do not update it (see <a href="#pkg-add--pkg-remove"><code>pkg-add</code> / <code>pkg-remove</code></a>).</li>
+</ul>
+<h2 id="header-moc-ambiguity-duplicate-and-ownership-errors"><a class="header" href="#header-moc-ambiguity-duplicate-and-ownership-errors">Header MOC Ambiguity, Duplicate, and Ownership Errors</a></h2>
+<pre><code class="language-text">Ambiguous header MOC include "moc_widget.cpp" from src/other.cpp; candidates: src/a/widget.h, src/b/widget.h
+Duplicate header MOC include for header src/widget.h: src/a.cpp and src/b.cpp both resolve "moc_widget.cpp"
+Cannot include "moc_widget.cpp" from src/bin/tool.cpp: inlining a project header's moc_*.cpp is supported only from shared src/ implementation files, not binary entries, examples, or tests (header: src/widget.h)
+</code></pre>
+<ul>
+<li>If multiple headers share a name, qualify the include with a directory (for example, <code>#include "sub/moc_widget.cpp"</code>).</li>
+<li>Do not inline the same header’s MOC from multiple shared <code>src/</code> files; place it in a single representative implementation file.</li>
+<li><code>examples/</code>, <code>tests/</code>, and actual binary entries (<code>[[bin]]</code> and direct <code>src/bin/*</code> convention binaries) cannot inline a header’s <code>moc_&lt;stem&gt;.cpp</code>. Move it to a shared <code>src/</code> implementation file or use an inline <code>&lt;stem&gt;.moc</code> instead.</li>
+<li>Nested shared sources such as <code>src/bin/sub/widget.cpp</code> are allowed.</li>
+</ul>
+<h3 id="class-redefinition-error-with-header-moc-inlining"><a class="header" href="#class-redefinition-error-with-header-moc-inlining">Class Redefinition Error with Header MOC Inlining</a></h3>
+<p>Generated <code>moc_&lt;stem&gt;.cpp</code> files include the header itself. Without <code>#pragma once</code> or an include guard in the header, including the header and then including the MOC file redefines the class:</p>
+<pre><code class="language-cpp">#pragma once
+#include &lt;QObject&gt;
+// ...
+</code></pre>
+<h2 id="moc--uic--rcc-not-found-qt-widgets"><a class="header" href="#moc--uic--rcc-not-found-qt-widgets"><code>moc</code> / <code>uic</code> / <code>rcc</code> Not Found (Qt Widgets)</a></h2>
+<pre><code class="language-text">Could not find Qt5 'moc' (verify qt5-base or equivalent is installed)
+Could not find Qt5 'uic'
+Could not find Qt5 'rcc'
+</code></pre>
+<p>Checks and fixes:</p>
+<ol>
+<li>Install the Qt development packages for your distribution (Arch: <code>qt5-base</code> / <code>qt6-base</code>; Debian / Ubuntu: <code>qtbase5-dev</code>, <code>qtbase5-dev-tools</code>, <code>qt6-base-dev</code>, <code>qt6-base-dev-tools</code>, optionally <code>qt5-qmake</code> when using <code>QT_SELECT=qt5</code>). See <a href="#qt-widgets-integration">Qt Widgets Integration</a>.</li>
+<li>Confirm that <code>pkgconf --variable=libexecdir Qt5Core</code> or <code>pkgconf --variable=bindir Qt6Core</code> returns the tool directory.</li>
+<li>Put <code>moc-qt5</code> / <code>uic-qt5</code> / <code>rcc-qt5</code> (or <code>moc-qt6</code> / <code>uic-qt6</code> / <code>rcc-qt6</code>) or <code>moc</code> / <code>uic</code> / <code>rcc</code> on <code>$PATH</code>. Jekt does not append <code>.exe</code> (see <a href="#limitations-and-roadmap">Limitations and Roadmap</a> for Windows notes).</li>
+<li>Check that <code>[qt].version</code> matches the installed Qt version (default: <code>"6"</code>).</li>
+</ol>
+<h2 id="stale-buildninja-appears-to-be-used"><a class="header" href="#stale-buildninja-appears-to-be-used">Stale <code>build.ninja</code> Appears to Be Used</a></h2>
+<ul>
+<li>Fingerprints cover discovery results (file lists and Qt detection results), not arbitrary file content. Changes inside comments, strings, or <code>#if 0</code> regions do not necessarily trigger regeneration.</li>
+<li>Force regeneration when needed:</li>
+</ul>
+<pre><code class="language-sh">jekt generate --force
+jekt build --force
+</code></pre>
+<ul>
+<li>Qt’s <code>moc</code> has no depfile. If transitive header changes are not reflected, run <code>jekt clean</code> or pass <code>--force</code>.</li>
+<li><code>.build_state</code> is stored at <code>target/&lt;profile&gt;/.build_state</code>. Deleting it forces regeneration on the next run.</li>
+</ul>
+<h2 id="jekt-fails-outside-a-project"><a class="header" href="#jekt-fails-outside-a-project"><code>jekt</code> Fails Outside a Project</a></h2>
+<ul>
+<li>Commands such as <code>jekt build</code>, <code>clean</code>, <code>install</code>, and <code>uninstall</code> require <code>Jekt.toml</code>. To avoid deleting an unrelated <code>target/</code> directory, <code>clean</code> errors when <code>Jekt.toml</code> is absent.</li>
+<li>Change into the project root before running the command.</li>
+</ul>
+<h2 id="pkg-add---path-fails"><a class="header" href="#pkg-add---path-fails"><code>pkg-add --path</code> Fails</a></h2>
+<ul>
+<li>The <code>--path</code> target must contain <code>Jekt.toml</code> and define a library target with <code>export-pc = true</code>. Binary-only projects and <code>export-pc = false</code> are rejected.</li>
+<li>Self-dependencies and combining <code>--path</code> with <code>@&lt;REQ&gt;</code>, <code>--dev</code>, <code>--private</code>, or <code>--optional</code> are not allowed.</li>
+<li>To reference a plain <code>.pc</code> directory instead, use <code>jekt pkg-add &lt;NAME&gt; --with-path &lt;DIR&gt;</code>.</li>
+</ul>
+<h2 id="gcc-lto--thin-warning"><a class="header" href="#gcc-lto--thin-warning">GCC <code>lto = "thin"</code> Warning</a></h2>
+<p>When using GCC with <code>lto = "thin"</code> in <code>[profile.&lt;name&gt;]</code>, Jekt emits a warning and falls back to <code>-flto</code> (see <a href="#manifest-reference-jekttoml">Manifest Reference</a>). Use <code>lto = "auto"</code> or <code>lto = true</code> on GCC to avoid the warning, or build with Clang for <code>-flto=thin</code>.</p>
+<p>Note: a partial <code>[profile.release]</code> table inherits built-in defaults for omitted fields, so <code>[profile.release]</code> with only <code>lto = true</code> keeps <code>-O3</code>, no <code>-g</code>, and <code>-DNDEBUG</code>.</p>
+<h2 id="invalid-profile-name-on-jekt-clean---profile"><a class="header" href="#invalid-profile-name-on-jekt-clean---profile">Invalid Profile Name on <code>jekt clean --profile</code></a></h2>
+<p><code>jekt clean --profile &lt;PROFILE&gt;</code> rejects profile names that are empty, <code>.</code>, or contain <code>..</code>, <code>/</code>, or <code>\</code> (names with single dots such as <code>v1.0</code> are allowed). See <a href="#test--clean"><code>test</code> / <code>clean</code></a>.</p>
+<h2 id="jekt-install-fails-or-warns-about-path"><a class="header" href="#jekt-install-fails-or-warns-about-path"><code>jekt install</code> Fails or Warns About <code>PATH</code></a></h2>
+<ul>
+<li><code>jekt install --locked</code> fails before building or installing if <code>Jekt.lock</code> is missing or out of date; run <code>jekt generate --update-lock</code> (or <code>jekt install --update-lock</code>) to refresh it first.</li>
+<li><code>jekt install --dry-run</code> does not write <code>Jekt.lock</code>; <code>--locked</code> still validates the existing lockfile read-only.</li>
+<li>After installing a binary, when no destdir is used and not in dry-run mode, Jekt warns if <code>&lt;prefix&gt;/bin</code> is not in <code>PATH</code>. Add it to your shell <code>PATH</code> or pass an explicit <code>--prefix</code> already on <code>PATH</code> to suppress the warning (see <a href="#install--uninstall"><code>install</code> / <code>uninstall</code></a>).</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="limitations-and-roadmap"><a class="header" href="#limitations-and-roadmap">Limitations and Roadmap</a></h1>
+<p>Current verification status, known limitations for <code>v0.1.0</code>, and candidate directions for future work. For actionable fixes to common errors, see <a href="#troubleshooting">Troubleshooting</a>.</p>
+<h2 id="verification-status-v010"><a class="header" href="#verification-status-v010">Verification Status (<code>v0.1.0</code>)</a></h2>
+<ul>
+<li><strong>Arch Linux:</strong> Local development environment with Qt 5.15.19 and Qt 6.12.1 (via <code>/usr/lib/qt6</code>). Current test suite: 63 unit + 85 integration = 148 tests passing. End-to-end dogfooding passed on a header-only C++23 project (<code>sprite-engine</code>: <code>generate</code>, <code>build</code>, <code>test</code>, <code>install</code>, <code>.pc</code> export, and <code>uninstall</code>).</li>
+<li><strong>Debian stable (<code>debian:stable-slim</code>, rootless Podman, <code>:ro</code> + <code>--network none</code>):</strong> Qt 5.15.15 and Qt 6.8.2 side by side (<code>pkgconf 1.8.1</code>, <code>rustc 1.101.0</code>, <code>/usr/lib/qt6/libexec</code>). Full 148-test suite (63 unit + 85 integration) and <code>cargo clippy --all-targets --locked -- -D warnings</code> pass on <code>6a95628</code>; <code>tests/qt6_widgets.rs</code> and <code>tests/qt_inline_moc.rs</code> pass offscreen with no <code>SKIP</code>.</li>
+<li><strong>GitHub Actions CI:</strong> Ubuntu Qt 5 CI passes (<code>pkgconf 2.5.1-4</code>); a dedicated Ubuntu <code>qt6-widgets</code> job is configured in <code>.github/workflows/ci.yml</code> and its first live run is pending.</li>
+</ul>
+<h2 id="qt-widgets-and-moc-limitations"><a class="header" href="#qt-widgets-and-moc-limitations">Qt Widgets and MOC Limitations</a></h2>
+<p>See <a href="#qt-widgets-integration">Qt Widgets Integration</a> for full rules and examples.</p>
+<ul>
+<li>Jekt targets <strong>Qt Widgets</strong> (Qt 5 and Qt 6). Qt Quick / QML is not supported: <code>.qml</code> files are not discovered, <code>QML_ELEMENT</code> is not detected, and <code>qmltyperegistrar</code> / <code>qmlcachegen</code> are not invoked.</li>
+<li>Mixed Qt 5 / Qt 6 auto-detection: when <code>[qt]</code> is omitted and any dependency key starts with <code>Qt5</code>, <code>version = "5"</code> is selected; otherwise any <code>Qt5*</code> / <code>Qt6*</code> key selects <code>"6"</code>. Pin <code>[qt]</code> explicitly (for example, <code>version = "6"</code>) to override auto-detection.</li>
+<li><code>qt_moc</code> does not receive <code>-std</code>.</li>
+<li><code>qt_moc</code> has no depfile, so transitive header changes referenced by MOC are not tracked automatically. Use <code>--force</code> or <code>clean</code> when needed.</li>
+<li>No per-header extra <code>-I</code> is added.</li>
+<li><code>[dev-dependencies]</code> include flags are not passed to <code>qt_moc</code>.</li>
+<li><code>scan_cpp_source</code> does not evaluate <code>#if 0</code> / <code>#ifdef</code>; Qt macros and includes inside disabled preprocessor regions are still detected.</li>
+<li><code>flat_id</code> strips the extension and replaces <code>/</code>, <code>\</code>, and <code>-</code> with <code>_</code>, so certain path and extension combinations can collide.</li>
+<li><code>.ui</code> output <code>ui_&lt;stem&gt;.h</code> uses only the stem, so same-named <code>.ui</code> files in different directories can collide.</li>
+<li><code>resolve_test_targets</code> keys tests under <code>tests/</code> by stem, so tests sharing a stem in different subdirectories overwrite one another.</li>
+<li>Inline <code>&lt;stem&gt;.moc</code> scanning covers <code>src/</code> (including direct <code>src/bin/*</code> and <code>src/main.*</code>), <code>examples/&lt;name&gt;.&lt;ext&gt;</code> / <code>examples/&lt;name&gt;/main.&lt;ext&gt;</code>, and recursive <code>tests/</code>. Explicit <code>[[bin]]</code> sources outside <code>src/</code>, and nested files under <code>examples/&lt;name&gt;/</code> other than <code>main.*</code>, are not scanned.</li>
+<li><code>#include "moc_&lt;stem&gt;.cpp"</code> inlining is allowed only from shared <code>src/</code> implementation files. Actual binary entries, <code>examples/</code>, and <code>tests/</code> are errors (nested shared sources such as <code>src/bin/sub/*.cpp</code> are allowed). Generated header MOC includes the header itself, so headers require <code>#pragma once</code> or an include guard.</li>
+<li><code>#include</code> detection handles only quoted <code>"..."</code> directives; <code>&lt;...&gt;</code> and macro-expanded includes are not supported.</li>
+<li>Tool lookup does not append <code>.exe</code> and relies on <code>Qt&lt;version&gt;Core.pc</code> variables or <code>$PATH</code>.</li>
+</ul>
+<h2 id="lockfile-limitations"><a class="header" href="#lockfile-limitations">Lockfile Limitations</a></h2>
+<ul>
+<li>Stage 1 <code>Jekt.lock</code> records only <code>name</code>, <code>source</code>, raw <code>version</code>, workspace <code>path</code>, and direct <code>requires</code>. It does not record hashes, <code>pc_path</code>, <code>cflags</code> / <code>libs</code>, <code>Requires.private</code>, or transitive resolution results for system dependencies.</li>
+<li><code>Jekt.lock</code> does not pin installed versions or re-resolve older versions; it detects drift against the current <code>pkgconf</code> resolution result.</li>
+<li><code>[dev-dependencies]</code> are included in lockfile collection for every <code>generate</code>, <code>build</code>, <code>run</code>, <code>test</code>, and <code>install</code> invocation, not only test-specific commands.</li>
+<li>Unresolvable <code>pkgconf</code> dependencies warn and are skipped in default mode; <code>--locked</code> and <code>--update-lock</code> treat them as errors.</li>
+<li><code>pkg-add --no-verify</code> and <code>--dry-run</code> do not update an existing <code>Jekt.lock</code>; <code>install --dry-run</code> never writes <code>Jekt.lock</code>.</li>
+</ul>
+<h2 id="install--uninstall-limitations"><a class="header" href="#install--uninstall-limitations">Install / Uninstall Limitations</a></h2>
+<ul>
+<li><code>jekt install</code> does not recursively install workspace dependencies.</li>
+<li>Jekt does not rewrite <code>rpath</code> or invoke <code>ldconfig</code>.</li>
+<li><code>jekt uninstall</code> is plan-based with no install manifest. Headers removed from source or binaries renamed after an earlier install cannot be tracked automatically.</li>
+<li>Empty directory pruning occurs strictly inside <code>&lt;stage_prefix&gt;/include</code>. <code>include/</code>, <code>bin/</code>, <code>lib/</code>, <code>lib/pkgconfig/</code>, and the prefix itself are preserved.</li>
+</ul>
+<h2 id="platform-and-language-limitations"><a class="header" href="#platform-and-language-limitations">Platform and Language Limitations</a></h2>
+<ul>
+<li>Windows / MSVC and MSYS2 UCRT64 are not yet supported or verified (the implementation assumes Linux-style POSIX paths, GCC/Clang flags, <code>.a</code> / <code>.so</code> archives, and <code>compile_commands.json</code> symlinks). Qt tool lookup does not append <code>.exe</code>.</li>
+<li>C++20 modules (<code>dyndep</code>) are not supported.</li>
+<li><code>jekt clean</code> cannot run outside a directory containing <code>Jekt.toml</code> (to protect unrelated <code>target/</code> directories).</li>
+<li><code>jekt pkg-add --path</code> applies only to Jekt projects that export <code>.pc</code> metadata. Plain <code>.pc</code> directories use <code>PKG_CONFIG_PATH</code> or <code>--with-path</code>.</li>
+<li>Manual dependencies with <code>pkgconf = false</code> are excluded from <code>.pc</code> <code>Requires</code> and <code>Requires.private</code>.</li>
+</ul>
+<h2 id="toolchainpkgconf-scope"><a class="header" href="#toolchainpkgconf-scope"><code>[toolchain].pkgconf</code> Scope</a></h2>
+<p><code>[toolchain].pkgconf</code> is read by <code>pkg-list</code>, <code>pkg-search</code>, <code>pkg-info</code>, and <code>pkg-add</code> only (<code>--pkgconf</code> &gt; <code>[toolchain].pkgconf</code> &gt; <code>pkgconf</code>). Build commands (<code>generate</code>, <code>build</code>, <code>run</code>, <code>test</code>, <code>install</code>) use the CLI <code>--pkgconf</code> value (default <code>pkgconf</code>) and do not read <code>[toolchain].pkgconf</code>.</p>
+<h2 id="roadmap"><a class="header" href="#roadmap">Roadmap</a></h2>
+<p>Out of scope for <code>v0.1.0</code>, with no committed release date:</p>
+<ul>
+<li><strong>Windows support (MSYS2 UCRT64):</strong> Targeting MSYS2 UCRT64, including <code>.exe</code> Qt tool lookup and an alternative to <code>compile_commands.json</code> symlinks.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

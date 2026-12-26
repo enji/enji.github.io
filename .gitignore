@@ -1,0 +1,5 @@
+src.bak/
+.src-stage.*
+.src-bak.*
+*.swp
+.DS_Store
