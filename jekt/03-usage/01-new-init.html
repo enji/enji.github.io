@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-978adda2.js";
+            window.path_to_searchindex_js = "../searchindex-db58adf4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-5cf570cd.js"></script>
@@ -230,6 +230,72 @@ jekt init --name my-lib -t lib
 <p>Sets the C++ language standard (for example, <code>c++20</code>, <code>c++23</code>). Default: <code>c++23</code>.</p>
 <h3 id="--c-std-c_std"><a class="header" href="#--c-std-c_std"><code>--c-std &lt;C_STD&gt;</code></a></h3>
 <p>Sets the C language standard (for example, <code>c11</code>, <code>c17</code>, <code>c23</code>). Default: <code>c17</code>.</p>
+<h3 id="--config-path"><a class="header" href="#--config-path"><code>--config &lt;PATH&gt;</code></a></h3>
+<p>Loads user configuration from <code>&lt;PATH&gt;</code> instead of the default XDG path. The file must exist and be readable; a missing or invalid file aborts before any project files are created. Conflicts with <code>--no-user-config</code>.</p>
+<h3 id="--no-user-config"><a class="header" href="#--no-user-config"><code>--no-user-config</code></a></h3>
+<p>Ignores user configuration files entirely. Conflicts with <code>--config</code>.</p>
+<h3 id="--test-framework-name"><a class="header" href="#--test-framework-name"><code>--test-framework &lt;NAME&gt;</code></a></h3>
+<p>Overrides <code>[new].test_framework</code> for this scaffold run. Valid values: <code>none</code>, <code>doctest</code>, <code>catch2</code>, <code>gtest</code>, <code>qt-test</code>. Precedence: <code>--test-framework</code> &gt; <code>[new].test_framework</code> &gt; <code>"none"</code>.</p>
+<h2 id="user-configuration-configtoml"><a class="header" href="#user-configuration-configtoml">User Configuration (<code>config.toml</code>)</a></h2>
+<p><code>jekt new</code> and <code>jekt init</code> read optional user defaults from the first existing source:</p>
+<ol>
+<li><code>--config &lt;PATH&gt;</code></li>
+<li><code>$XDG_CONFIG_HOME/jekt/config.toml</code> (only when <code>XDG_CONFIG_HOME</code> is set, non-empty, and absolute)</li>
+<li><code>$HOME/.config/jekt/config.toml</code></li>
+<li>No user config (built-in defaults)</li>
+</ol>
+<p><code>--no-user-config</code> skips steps 2–3. A missing default file is silent; unknown tables/keys, invalid values, and unreadable <code>source</code> files abort before any files are written. <code>~/</code> in paths is expanded from <code>$HOME</code> without invoking a shell, and relative <code>source</code> paths resolve against the directory containing <code>config.toml</code> (not the current working directory).</p>
+<h3 id="newmain--main-file-customization"><a class="header" href="#newmain--main-file-customization"><code>[new.main]</code> — Main File Customization</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type</th><th>Default</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>extension</code></td><td>string</td><td>template default</td><td>One optional leading <code>.</code> is stripped. Supported: C <code>c</code>; C++ <code>cpp</code>, <code>cc</code>, <code>cxx</code>, <code>c++</code>, <code>C</code> (case-sensitive).</td></tr>
+<tr><td><code>content</code></td><td>string</td><td>—</td><td>Inline <code>src/main.&lt;ext&gt;</code> content; mutually exclusive with <code>source</code>.</td></tr>
+<tr><td><code>source</code></td><td>string</td><td>—</td><td>Regular file supplying <code>src/main.&lt;ext&gt;</code>; relative to the config directory, <code>~/</code>, or absolute.</td></tr>
+<tr><td><code>interpolate</code></td><td>bool</td><td><code>false</code></td><td>When <code>true</code>, replaces literal <code>{{name}}</code> with the project name (UTF-8 required). When <code>false</code>, bytes are copied verbatim.</td></tr>
+<tr><td><code>templates</code></td><td>array</td><td>see scoping</td><td>Restricts to main-bearing templates (<code>bin</code>, <code>c-bin</code>, <code>mixed</code>, <code>qt6-app</code>, <code>qt5-app</code>).</td></tr>
+</tbody>
+</table>
+</div>
+<p>Without <code>templates</code>, <code>extension</code> applies to C++ main templates (<code>bin</code>, <code>mixed</code>, <code>qt6-app</code>, <code>qt5-app</code>) and warns while keeping <code>.c</code> on <code>c-bin</code>; content/source applies to <code>bin</code> only (so <code>qt6-app</code>/<code>qt5-app</code> keep <code>QApplication</code>). Explicit per-template tables (<code>[new.main.bin]</code>, <code>[new.main.c-bin]</code>, <code>[new.main.mixed]</code>, <code>[new.main.qt6-app]</code>, <code>[new.main.qt5-app]</code>) support <code>extension</code>, <code>content</code>, <code>source</code>, and <code>interpolate</code> and override <code>[new.main]</code>. Library-only templates silently ignore <code>[new.main]</code>.</p>
+<p>On <code>jekt init</code>, if any <code>src/main.*</code> already exists it is preserved (with an informational notice when <code>[new.main]</code> was customized). <code>--force</code> enables overwriting.</p>
+<h3 id="newfiles--extra-initial-files"><a class="header" href="#newfiles--extra-initial-files"><code>[[new.files]]</code> — Extra Initial Files</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type</th><th>Default</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>path</code></td><td>string</td><td>required</td><td>Project-relative POSIX path; nested directories are created. Rejects absolute paths, <code>..</code>, <code>\0</code>, trailing <code>/</code>, and <code>.git</code>.</td></tr>
+<tr><td><code>content</code></td><td>string</td><td>one of</td><td>Inline UTF-8 content; mutually exclusive with <code>source</code>.</td></tr>
+<tr><td><code>source</code></td><td>string</td><td>one of</td><td>Regular file relative to the config directory, <code>~/</code>, or absolute.</td></tr>
+<tr><td><code>templates</code></td><td>array</td><td>all 10 templates</td><td>Restricts emission to listed template names.</td></tr>
+<tr><td><code>executable</code></td><td>bool</td><td><code>false</code></td><td>Sets executable permissions (e.g., <code>0o755</code>) on Unix.</td></tr>
+<tr><td><code>when_exists</code></td><td>string</td><td><code>error</code> (<code>new</code>) / <code>skip</code> (<code>init</code>)</td><td><code>error</code> aborts before writing; <code>skip</code> keeps the existing or built-in file and prints a notice.</td></tr>
+<tr><td><code>interpolate</code></td><td>bool</td><td><code>false</code></td><td>Replace literal <code>{{name}}</code> when <code>true</code>; raw bytes preserved when <code>false</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Duplicate paths, built-in scaffold collisions (including <code>Jekt.toml</code>, the resolved <code>src/main.&lt;ext&gt;</code>, and generated test files), and path-safety violations are rejected before the destination is touched. A failed <code>jekt new</code> removes only a directory it created; a pre-existing empty destination directory is preserved.</p>
+<h3 id="newtest_framework"><a class="header" href="#newtest_framework"><code>[new].test_framework</code></a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Value</th><th>Emits</th><th><code>[dev-dependencies]</code></th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>none</code></td><td>Built-in minimal test (<code>qt6-app</code>/<code>qt5-app</code> emit none)</td><td>—</td><td>Default</td></tr>
+<tr><td><code>doctest</code></td><td><code>tests/basic_test.cc</code> (doctest)</td><td><code>doctest = ""</code></td><td>Users without <code>doctest.pc</code> can vendor <code>doctest.h</code> via <code>[[new.files]]</code> and set <code>test_framework = "none"</code>.</td></tr>
+<tr><td><code>catch2</code></td><td><code>tests/basic_test.cc</code> (Catch2)</td><td><code>catch2-with-main = ""</code></td><td>Catch2 v3 splits <code>catch2</code> and <code>catch2-with-main</code>.</td></tr>
+<tr><td><code>gtest</code></td><td><code>tests/basic_test.cc</code> (GoogleTest)</td><td><code>gtest_main = ""</code></td><td>Pulls <code>gtest</code> through <code>.pc</code> <code>Requires</code>.</td></tr>
+<tr><td><code>qt-test</code></td><td><code>tests/basic_test.cc</code> (<code>QTest</code>)</td><td><code>Qt6Test = ""</code> or <code>Qt5Test = ""</code></td><td>Qt templates only; <code>Test</code> is not added to <code>[qt].modules</code>, so production binaries do not link QtTest.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A one-line note is printed to <code>stderr</code> describing the added <code>[dev-dependencies]</code> entry. C templates (<code>c-bin</code>, <code>c-lib</code>) warn and fall back to <code>none</code> for any C++ framework; non-Qt C++ templates (<code>bin</code>, <code>lib</code>, <code>header-only</code>, <code>mixed</code>) warn and fall back to <code>none</code> for <code>qt-test</code>. On <code>jekt init</code>, existing files under <code>tests/</code> are not overwritten.</p>
 
                     </main>
 

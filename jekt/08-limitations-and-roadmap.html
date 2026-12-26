@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-978adda2.js";
+            window.path_to_searchindex_js = "searchindex-db58adf4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-5cf570cd.js"></script>
@@ -181,12 +181,13 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="limitations-and-roadmap"><a class="header" href="#limitations-and-roadmap">Limitations and Roadmap</a></h1>
-<p>Current verification status, known limitations for <code>v0.1.0</code>, and candidate directions for future work. For actionable fixes to common errors, see <a href="07-troubleshooting.html">Troubleshooting</a>.</p>
-<h2 id="verification-status-v010"><a class="header" href="#verification-status-v010">Verification Status (<code>v0.1.0</code>)</a></h2>
+<p>Current verification status, known limitations for <code>v0.2.0</code>, and candidate directions for future work. For actionable fixes to common errors, see <a href="07-troubleshooting.html">Troubleshooting</a>.</p>
+<h2 id="verification-status-v020"><a class="header" href="#verification-status-v020">Verification Status (<code>v0.2.0</code>)</a></h2>
 <ul>
-<li><strong>Arch Linux:</strong> Local development environment with Qt 5.15.19 and Qt 6.12.1 (via <code>/usr/lib/qt6</code>). Current test suite: 63 unit + 85 integration = 148 tests passing. End-to-end dogfooding passed on a header-only C++23 project (<code>sprite-engine</code>: <code>generate</code>, <code>build</code>, <code>test</code>, <code>install</code>, <code>.pc</code> export, and <code>uninstall</code>).</li>
-<li><strong>Debian stable (<code>debian:stable-slim</code>, rootless Podman, <code>:ro</code> + <code>--network none</code>):</strong> Qt 5.15.15 and Qt 6.8.2 side by side (<code>pkgconf 1.8.1</code>, <code>rustc 1.101.0</code>, <code>/usr/lib/qt6/libexec</code>). Full 148-test suite (63 unit + 85 integration) and <code>cargo clippy --all-targets --locked -- -D warnings</code> pass on <code>6a95628</code>; <code>tests/qt6_widgets.rs</code> and <code>tests/qt_inline_moc.rs</code> pass offscreen with no <code>SKIP</code>.</li>
-<li><strong>GitHub Actions CI:</strong> Ubuntu Qt 5 CI passes (<code>pkgconf 2.5.1-4</code>); a dedicated Ubuntu <code>qt6-widgets</code> job is configured in <code>.github/workflows/ci.yml</code> and its first live run is pending.</li>
+<li><strong>Arch Linux:</strong> Local development environment with Qt 5.15.19 and Qt 6.12.1 (via <code>/usr/lib/qt6</code>). On <code>3bc4528</code>: 184 passed / 0 failed / 0 ignored (90 unit + 94 integration, no <code>SKIP</code>), with <code>cargo fmt --check</code>, <code>cargo clippy --all-targets --locked -- -D warnings</code>, and <code>cargo check --target x86_64-pc-windows-gnu --locked --all-targets</code> passing. End-to-end dogfooding passed on a header-only C++23 project (<code>sprite-engine</code>: <code>generate</code>, <code>build</code>, <code>test</code>, <code>install</code>, <code>.pc</code> export, and <code>uninstall</code>).</li>
+<li><strong>Debian stable (<code>debian:stable-slim</code>, rootless Podman, <code>:ro</code> + <code>--network none</code>):</strong> Qt 5.15.15 and Qt 6.8.2 side by side (<code>pkgconf 1.8.1</code>, <code>rustc 1.101.0</code>, <code>/usr/lib/qt6/libexec</code>). Full test suite and <code>cargo clippy --all-targets --locked -- -D warnings</code> pass on <code>3bc4528</code>; exact per-binary test counts are not recorded here.</li>
+<li><strong>Windows MSYS2 UCRT64 CI (<code>3bc4528</code>):</strong> Passed with GCC 16.2.0, Rust 1.101.0 (<code>x86_64-pc-windows-gnu</code>), <code>ninja 1.13.2</code>, <code>pkgconf 3.0.11</code>, and Qt 6.12.1 (<code>Qt6Core</code>, <code>Qt6Widgets</code>, <code>Qt6Test</code>), including <code>tests/qt6_widgets.rs</code> offscreen with no <code>SKIP</code>. <code>moc.exe</code>, <code>uic.exe</code>, and <code>rcc.exe</code> are found under <code>libexecdir</code> (<code>.../ucrt64/share/qt6/bin</code>).</li>
+<li><strong>GitHub Actions CI:</strong> Ubuntu Qt 5, Ubuntu Qt 6 Widgets, and Windows MSYS2 UCRT64 jobs pass on <code>3bc4528</code>.</li>
 </ul>
 <h2 id="qt-widgets-and-moc-limitations"><a class="header" href="#qt-widgets-and-moc-limitations">Qt Widgets and MOC Limitations</a></h2>
 <p>See <a href="06-qt-widgets.html">Qt Widgets Integration</a> for full rules and examples.</p>
@@ -204,7 +205,7 @@
 <li>Inline <code>&lt;stem&gt;.moc</code> scanning covers <code>src/</code> (including direct <code>src/bin/*</code> and <code>src/main.*</code>), <code>examples/&lt;name&gt;.&lt;ext&gt;</code> / <code>examples/&lt;name&gt;/main.&lt;ext&gt;</code>, and recursive <code>tests/</code>. Explicit <code>[[bin]]</code> sources outside <code>src/</code>, and nested files under <code>examples/&lt;name&gt;/</code> other than <code>main.*</code>, are not scanned.</li>
 <li><code>#include "moc_&lt;stem&gt;.cpp"</code> inlining is allowed only from shared <code>src/</code> implementation files. Actual binary entries, <code>examples/</code>, and <code>tests/</code> are errors (nested shared sources such as <code>src/bin/sub/*.cpp</code> are allowed). Generated header MOC includes the header itself, so headers require <code>#pragma once</code> or an include guard.</li>
 <li><code>#include</code> detection handles only quoted <code>"..."</code> directives; <code>&lt;...&gt;</code> and macro-expanded includes are not supported.</li>
-<li>Tool lookup does not append <code>.exe</code> and relies on <code>Qt&lt;version&gt;Core.pc</code> variables or <code>$PATH</code>.</li>
+<li>Tool lookup for Qt tools resolves <code>.exe</code> suffixes on Windows (MSYS2 UCRT64); on Linux it relies on <code>Qt&lt;version&gt;Core.pc</code> variables or <code>$PATH</code>.</li>
 </ul>
 <h2 id="lockfile-limitations"><a class="header" href="#lockfile-limitations">Lockfile Limitations</a></h2>
 <ul>
@@ -223,7 +224,22 @@
 </ul>
 <h2 id="platform-and-language-limitations"><a class="header" href="#platform-and-language-limitations">Platform and Language Limitations</a></h2>
 <ul>
-<li>Windows / MSVC and MSYS2 UCRT64 are not yet supported or verified (the implementation assumes Linux-style POSIX paths, GCC/Clang flags, <code>.a</code> / <code>.so</code> archives, and <code>compile_commands.json</code> symlinks). Qt tool lookup does not append <code>.exe</code>.</li>
+<li><strong>Windows (MSYS2 UCRT64):</strong> Supported in <code>v0.2.0</code> for MSYS2 UCRT64 only and verified by the <code>windows-msys2-ucrt64</code> GitHub Actions job (GCC, <code>pkgconf</code>, Ninja, Qt 6 Widgets offscreen). See <a href="https://github.com/enji/jekt/blob/main/spec/windows-msys2.md">Windows MSYS2 UCRT64</a>.
+<ul>
+<li><strong>MSVC ABI, <code>vcpkg</code>, and Qt WebEngine</strong> are not supported.</li>
+<li><strong>Qt 5 on Windows CI</strong> is not covered; Qt 5 tests skip when tools are absent.</li>
+<li><strong>DLL bundling / <code>windeployqt</code></strong> is not performed; MinGW runtime DLLs must be available on <code>PATH</code>.</li>
+<li><strong><code>[lib] kind = "shared"</code> on Windows</strong> returns an explicit unsupported error in <code>v0.2.0</code>; static and header-only libraries are supported.</li>
+<li><strong><code>-fsanitize=...</code></strong> flags are generally unsupported by the MinGW toolchain (Jekt does not change their emission).</li>
+<li><strong><code>compile_commands.json</code> on Windows</strong> is copied to the project root rather than symlinked. <code>jekt clean</code> removes the root copy only when it is a regular file whose bytes match <code>&lt;target&gt;/&lt;profile&gt;/compile_commands.json</code>.</li>
+<li><strong><code>[[new.files]].executable</code></strong> is a no-op on Windows.</li>
+<li><strong>Home/config lookup</strong> uses <code>XDG_CONFIG_HOME</code> / <code>HOME</code> only (no <code>USERPROFILE</code> or <code>APPDATA</code> fallback, no <code>~\</code> expansion). Outside an MSYS2 shell, pass <code>--prefix</code> and <code>--config</code> explicitly.</li>
+<li><strong>Stale static-archive members:</strong> <code>ar rcs</code> on Windows does not remove members whose object files were deleted, so incremental Windows builds can leave stale members in an existing <code>lib&lt;name&gt;.a</code>.</li>
+<li><strong>Header extension ordering:</strong> <code>HDR_EXTS</code> checks <code>H</code> before <code>h</code>; on case-insensitive filesystems (NTFS, APFS) header lookup can report <code>.H</code> even when the file is <code>.h</code>.</li>
+<li><strong>Clang ThinLTO on Windows:</strong> the live test is skipped when <code>clang++</code> targets MSVC instead of the GNU toolchain.</li>
+</ul>
+</li>
+<li><strong>Windows / MSVC</strong> is not supported.</li>
 <li>C++20 modules (<code>dyndep</code>) are not supported.</li>
 <li><code>jekt clean</code> cannot run outside a directory containing <code>Jekt.toml</code> (to protect unrelated <code>target/</code> directories).</li>
 <li><code>jekt pkg-add --path</code> applies only to Jekt projects that export <code>.pc</code> metadata. Plain <code>.pc</code> directories use <code>PKG_CONFIG_PATH</code> or <code>--with-path</code>.</li>
@@ -232,9 +248,11 @@
 <h2 id="toolchainpkgconf-scope"><a class="header" href="#toolchainpkgconf-scope"><code>[toolchain].pkgconf</code> Scope</a></h2>
 <p><code>[toolchain].pkgconf</code> is read by <code>pkg-list</code>, <code>pkg-search</code>, <code>pkg-info</code>, and <code>pkg-add</code> only (<code>--pkgconf</code> &gt; <code>[toolchain].pkgconf</code> &gt; <code>pkgconf</code>). Build commands (<code>generate</code>, <code>build</code>, <code>run</code>, <code>test</code>, <code>install</code>) use the CLI <code>--pkgconf</code> value (default <code>pkgconf</code>) and do not read <code>[toolchain].pkgconf</code>.</p>
 <h2 id="roadmap"><a class="header" href="#roadmap">Roadmap</a></h2>
-<p>Out of scope for <code>v0.1.0</code>, with no committed release date:</p>
+<p>Out of scope for <code>v0.2.0</code>, with no committed release date:</p>
 <ul>
-<li><strong>Windows support (MSYS2 UCRT64):</strong> Targeting MSYS2 UCRT64, including <code>.exe</code> Qt tool lookup and an alternative to <code>compile_commands.json</code> symlinks.</li>
+<li><strong>Windows/MSVC adapter</strong> and MinGW DLL / shared-library support (including import libraries and <code>windeployqt</code> integration).</li>
+<li><strong>Qt 5 on Windows CI</strong> coverage.</li>
+<li><strong>Stale static-archive cleanup</strong> on incremental Windows builds (<code>ar</code> member removal).</li>
 </ul>
 
                     </main>

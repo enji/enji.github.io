@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-978adda2.js";
+            window.path_to_searchindex_js = "searchindex-db58adf4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-5cf570cd.js"></script>
@@ -185,8 +185,8 @@
 <p>Qt Quick / QML is not supported: <code>.qml</code> files are not discovered, <code>QML_ELEMENT</code> and related macros are not detected, and <code>qmltyperegistrar</code> / <code>qmlcachegen</code> are not invoked. <code>Qt6Quick</code> / <code>Qt6Qml</code> can still be listed as ordinary <code>pkgconf</code> dependencies, but QML compilation and registration are left to the user.</p>
 <h2 id="verification-status"><a class="header" href="#verification-status">Verification Status</a></h2>
 <ul>
-<li><code>tests/qt6_widgets.rs</code> builds and runs a minimal Qt 6 Widgets application offscreen and passes locally on Arch Linux (Qt 6.12.1). On Debian stable with Qt 5.15.15 and Qt 6.8.2 installed side by side (<code>pkgconf 1.8.1</code>, <code>rustc 1.101.0</code>, <code>/usr/lib/qt6/libexec</code>), the full 148-test suite (63 unit + 85 integration) and <code>cargo clippy --all-targets --locked -- -D warnings</code> pass; <code>tests/qt6_widgets.rs</code> and <code>tests/qt_inline_moc.rs</code> run offscreen with no <code>SKIP</code>.</li>
-<li><code>.github/workflows/ci.yml</code> configures a dedicated Ubuntu <code>qt6-widgets</code> job; its first live run is pending.</li>
+<li><code>tests/qt6_widgets.rs</code> builds and runs a minimal Qt 6 Widgets application offscreen and passes locally on Arch Linux (Qt 6.12.1) and in the Windows MSYS2 UCRT64 CI job (Qt 6.12.1, GCC 16.2.0, Rust 1.101.0, <code>ninja 1.13.2</code>, <code>pkgconf 3.0.11</code>, no <code>SKIP</code>). On Debian stable with Qt 5.15.15 and Qt 6.8.2 installed side by side (<code>pkgconf 1.8.1</code>, <code>rustc 1.101.0</code>, <code>/usr/lib/qt6/libexec</code>), the full test suite and <code>cargo clippy --all-targets --locked -- -D warnings</code> pass on <code>3bc4528</code>; <code>tests/qt6_widgets.rs</code> and <code>tests/qt_inline_moc.rs</code> run offscreen with no <code>SKIP</code>.</li>
+<li><code>.github/workflows/ci.yml</code> configures a dedicated Ubuntu <code>qt6-widgets</code> job; it passes on <code>3bc4528</code>.</li>
 </ul>
 <h2 id="development-packages-and-quick-setup"><a class="header" href="#development-packages-and-quick-setup">Development Packages and Quick Setup</a></h2>
 <p>Make sure the Qt development headers and tools (<code>moc</code>, <code>uic</code>, <code>rcc</code>) are installed:</p>
@@ -198,6 +198,7 @@
 <tbody>
 <tr><td>Arch Linux</td><td><code>qt5-base</code></td><td><code>qt6-base</code></td></tr>
 <tr><td>Debian / Ubuntu</td><td><code>qtbase5-dev</code>, <code>qtbase5-dev-tools</code></td><td><code>qt6-base-dev</code>, <code>qt6-base-dev-tools</code></td></tr>
+<tr><td>MSYS2 UCRT64</td><td>Not covered on Windows CI in <code>v0.2.0</code></td><td><code>mingw-w64-ucrt-x86_64-qt6-base</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -228,7 +229,7 @@ jekt new legacy-lib -t qt5-lib
 <li>Check those candidate directories for executable files.</li>
 <li>Search <code>$PATH</code> for <code>&lt;tool&gt;-qt&lt;version&gt;</code>, then <code>&lt;tool&gt;</code> (without invoking external <code>which</code>).</li>
 </ol>
-<p>Tool lookup does not append <code>.exe</code> and relies on <code>Qt&lt;version&gt;Core.pc</code> variables or <code>$PATH</code>; see <a href="08-limitations-and-roadmap.html">Limitations and Roadmap</a> for Windows notes. If a tool is missing, Jekt reports an error such as <code>Could not find Qt5 'moc' ...</code>.</p>
+<p>On Windows (MSYS2 UCRT64), tool lookup also resolves <code>&lt;tool&gt;.exe</code>; on Linux it relies on <code>Qt&lt;version&gt;Core.pc</code> variables or <code>$PATH</code>; see <a href="08-limitations-and-roadmap.html">Limitations and Roadmap</a> for Windows notes. If a tool is missing, Jekt reports an error such as <code>Could not find Qt5 'moc' ...</code>.</p>
 <h2 id="header-moc"><a class="header" href="#header-moc">Header MOC</a></h2>
 <ul>
 <li>Jekt scans headers under <code>src/</code> and <code>include/</code> and registers headers containing Qt macros in <code>moc_headers</code>.</li>

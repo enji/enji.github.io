@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-978adda2.js";
+            window.path_to_searchindex_js = "searchindex-db58adf4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-5cf570cd.js"></script>
@@ -197,9 +197,9 @@ jekt run
 <p>Expected output:</p>
 <pre><code class="language-text">Hello from sample1!
 </code></pre>
-<h2 id="current-scope-v010"><a class="header" href="#current-scope-v010">Current Scope (<code>v0.1.0</code>)</a></h2>
+<h2 id="current-scope-v020"><a class="header" href="#current-scope-v020">Current Scope (<code>v0.2.0</code>)</a></h2>
 <ul>
-<li><strong>Supported platform:</strong> Linux (Windows / MSVC and MSYS2 UCRT64 are not supported yet).</li>
+<li><strong>Supported platforms:</strong> Linux and Windows (MSYS2 UCRT64 only; Windows / MSVC is not supported). Windows support is verified via the <code>windows-msys2-ucrt64</code> GitHub Actions job (GCC, <code>pkgconf</code>, Ninja, Qt 6 Widgets offscreen).</li>
 <li><strong>Qt scope:</strong> Qt Widgets only — Qt Quick / QML is not supported.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -211,6 +211,12 @@ cd jekt
 cargo build --release --locked
 </code></pre>
 <p>The compiled binary is written to <code>target/release/jekt</code>.</p>
+<h2 id="windows-msys2-ucrt64"><a class="header" href="#windows-msys2-ucrt64">Windows (MSYS2 UCRT64)</a></h2>
+<p>Windows support in <code>v0.2.0</code> targets <strong>MSYS2 UCRT64 only</strong> (no MSVC, no <code>vcpkg</code>). Inside an MSYS2 UCRT64 shell, install the toolchain and Qt 6 Widgets with <code>pacman</code>:</p>
+<pre><code class="language-sh">pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-ninja \
+  mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-qt6-base
+</code></pre>
+<p>Then build as above with the <code>stable-x86_64-pc-windows-gnu</code> Rust toolchain. The <code>windows-msys2-ucrt64</code> GitHub Actions job verifies GCC, <code>pkgconf</code>, Ninja, and Qt 6 Widgets (offscreen) on UCRT64. Qt 5 is not covered on Windows CI in <code>v0.2.0</code>; see <a href="#limitations-and-roadmap">Limitations and Roadmap</a> for Windows caveats.</p>
 <h2 id="optional-install-with-cargo"><a class="header" href="#optional-install-with-cargo">Optional: Install with Cargo</a></h2>
 <p>To install <code>jekt</code> onto your <code>PATH</code> (Cargo’s bin directory):</p>
 <pre><code class="language-sh">cargo install --path . --locked
@@ -266,6 +272,72 @@ jekt init --name my-lib -t lib
 <p>Sets the C++ language standard (for example, <code>c++20</code>, <code>c++23</code>). Default: <code>c++23</code>.</p>
 <h3 id="--c-std-c_std"><a class="header" href="#--c-std-c_std"><code>--c-std &lt;C_STD&gt;</code></a></h3>
 <p>Sets the C language standard (for example, <code>c11</code>, <code>c17</code>, <code>c23</code>). Default: <code>c17</code>.</p>
+<h3 id="--config-path"><a class="header" href="#--config-path"><code>--config &lt;PATH&gt;</code></a></h3>
+<p>Loads user configuration from <code>&lt;PATH&gt;</code> instead of the default XDG path. The file must exist and be readable; a missing or invalid file aborts before any project files are created. Conflicts with <code>--no-user-config</code>.</p>
+<h3 id="--no-user-config"><a class="header" href="#--no-user-config"><code>--no-user-config</code></a></h3>
+<p>Ignores user configuration files entirely. Conflicts with <code>--config</code>.</p>
+<h3 id="--test-framework-name"><a class="header" href="#--test-framework-name"><code>--test-framework &lt;NAME&gt;</code></a></h3>
+<p>Overrides <code>[new].test_framework</code> for this scaffold run. Valid values: <code>none</code>, <code>doctest</code>, <code>catch2</code>, <code>gtest</code>, <code>qt-test</code>. Precedence: <code>--test-framework</code> &gt; <code>[new].test_framework</code> &gt; <code>"none"</code>.</p>
+<h2 id="user-configuration-configtoml"><a class="header" href="#user-configuration-configtoml">User Configuration (<code>config.toml</code>)</a></h2>
+<p><code>jekt new</code> and <code>jekt init</code> read optional user defaults from the first existing source:</p>
+<ol>
+<li><code>--config &lt;PATH&gt;</code></li>
+<li><code>$XDG_CONFIG_HOME/jekt/config.toml</code> (only when <code>XDG_CONFIG_HOME</code> is set, non-empty, and absolute)</li>
+<li><code>$HOME/.config/jekt/config.toml</code></li>
+<li>No user config (built-in defaults)</li>
+</ol>
+<p><code>--no-user-config</code> skips steps 2–3. A missing default file is silent; unknown tables/keys, invalid values, and unreadable <code>source</code> files abort before any files are written. <code>~/</code> in paths is expanded from <code>$HOME</code> without invoking a shell, and relative <code>source</code> paths resolve against the directory containing <code>config.toml</code> (not the current working directory).</p>
+<h3 id="newmain--main-file-customization"><a class="header" href="#newmain--main-file-customization"><code>[new.main]</code> — Main File Customization</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type</th><th>Default</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>extension</code></td><td>string</td><td>template default</td><td>One optional leading <code>.</code> is stripped. Supported: C <code>c</code>; C++ <code>cpp</code>, <code>cc</code>, <code>cxx</code>, <code>c++</code>, <code>C</code> (case-sensitive).</td></tr>
+<tr><td><code>content</code></td><td>string</td><td>—</td><td>Inline <code>src/main.&lt;ext&gt;</code> content; mutually exclusive with <code>source</code>.</td></tr>
+<tr><td><code>source</code></td><td>string</td><td>—</td><td>Regular file supplying <code>src/main.&lt;ext&gt;</code>; relative to the config directory, <code>~/</code>, or absolute.</td></tr>
+<tr><td><code>interpolate</code></td><td>bool</td><td><code>false</code></td><td>When <code>true</code>, replaces literal <code>{{name}}</code> with the project name (UTF-8 required). When <code>false</code>, bytes are copied verbatim.</td></tr>
+<tr><td><code>templates</code></td><td>array</td><td>see scoping</td><td>Restricts to main-bearing templates (<code>bin</code>, <code>c-bin</code>, <code>mixed</code>, <code>qt6-app</code>, <code>qt5-app</code>).</td></tr>
+</tbody>
+</table>
+</div>
+<p>Without <code>templates</code>, <code>extension</code> applies to C++ main templates (<code>bin</code>, <code>mixed</code>, <code>qt6-app</code>, <code>qt5-app</code>) and warns while keeping <code>.c</code> on <code>c-bin</code>; content/source applies to <code>bin</code> only (so <code>qt6-app</code>/<code>qt5-app</code> keep <code>QApplication</code>). Explicit per-template tables (<code>[new.main.bin]</code>, <code>[new.main.c-bin]</code>, <code>[new.main.mixed]</code>, <code>[new.main.qt6-app]</code>, <code>[new.main.qt5-app]</code>) support <code>extension</code>, <code>content</code>, <code>source</code>, and <code>interpolate</code> and override <code>[new.main]</code>. Library-only templates silently ignore <code>[new.main]</code>.</p>
+<p>On <code>jekt init</code>, if any <code>src/main.*</code> already exists it is preserved (with an informational notice when <code>[new.main]</code> was customized). <code>--force</code> enables overwriting.</p>
+<h3 id="newfiles--extra-initial-files"><a class="header" href="#newfiles--extra-initial-files"><code>[[new.files]]</code> — Extra Initial Files</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Type</th><th>Default</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>path</code></td><td>string</td><td>required</td><td>Project-relative POSIX path; nested directories are created. Rejects absolute paths, <code>..</code>, <code>\0</code>, trailing <code>/</code>, and <code>.git</code>.</td></tr>
+<tr><td><code>content</code></td><td>string</td><td>one of</td><td>Inline UTF-8 content; mutually exclusive with <code>source</code>.</td></tr>
+<tr><td><code>source</code></td><td>string</td><td>one of</td><td>Regular file relative to the config directory, <code>~/</code>, or absolute.</td></tr>
+<tr><td><code>templates</code></td><td>array</td><td>all 10 templates</td><td>Restricts emission to listed template names.</td></tr>
+<tr><td><code>executable</code></td><td>bool</td><td><code>false</code></td><td>Sets executable permissions (e.g., <code>0o755</code>) on Unix.</td></tr>
+<tr><td><code>when_exists</code></td><td>string</td><td><code>error</code> (<code>new</code>) / <code>skip</code> (<code>init</code>)</td><td><code>error</code> aborts before writing; <code>skip</code> keeps the existing or built-in file and prints a notice.</td></tr>
+<tr><td><code>interpolate</code></td><td>bool</td><td><code>false</code></td><td>Replace literal <code>{{name}}</code> when <code>true</code>; raw bytes preserved when <code>false</code>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Duplicate paths, built-in scaffold collisions (including <code>Jekt.toml</code>, the resolved <code>src/main.&lt;ext&gt;</code>, and generated test files), and path-safety violations are rejected before the destination is touched. A failed <code>jekt new</code> removes only a directory it created; a pre-existing empty destination directory is preserved.</p>
+<h3 id="newtest_framework"><a class="header" href="#newtest_framework"><code>[new].test_framework</code></a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Value</th><th>Emits</th><th><code>[dev-dependencies]</code></th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td><code>none</code></td><td>Built-in minimal test (<code>qt6-app</code>/<code>qt5-app</code> emit none)</td><td>—</td><td>Default</td></tr>
+<tr><td><code>doctest</code></td><td><code>tests/basic_test.cc</code> (doctest)</td><td><code>doctest = ""</code></td><td>Users without <code>doctest.pc</code> can vendor <code>doctest.h</code> via <code>[[new.files]]</code> and set <code>test_framework = "none"</code>.</td></tr>
+<tr><td><code>catch2</code></td><td><code>tests/basic_test.cc</code> (Catch2)</td><td><code>catch2-with-main = ""</code></td><td>Catch2 v3 splits <code>catch2</code> and <code>catch2-with-main</code>.</td></tr>
+<tr><td><code>gtest</code></td><td><code>tests/basic_test.cc</code> (GoogleTest)</td><td><code>gtest_main = ""</code></td><td>Pulls <code>gtest</code> through <code>.pc</code> <code>Requires</code>.</td></tr>
+<tr><td><code>qt-test</code></td><td><code>tests/basic_test.cc</code> (<code>QTest</code>)</td><td><code>Qt6Test = ""</code> or <code>Qt5Test = ""</code></td><td>Qt templates only; <code>Test</code> is not added to <code>[qt].modules</code>, so production binaries do not link QtTest.</td></tr>
+</tbody>
+</table>
+</div>
+<p>A one-line note is printed to <code>stderr</code> describing the added <code>[dev-dependencies]</code> entry. C templates (<code>c-bin</code>, <code>c-lib</code>) warn and fall back to <code>none</code> for any C++ framework; non-Qt C++ templates (<code>bin</code>, <code>lib</code>, <code>header-only</code>, <code>mixed</code>) warn and fall back to <code>none</code> for <code>qt-test</code>. On <code>jekt init</code>, existing files under <code>tests/</code> are not overwritten.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="generate--build--run"><a class="header" href="#generate--build--run"><code>generate</code> / <code>build</code> / <code>run</code></a></h1>
 <p>Generate Ninja build files without compiling (<code>generate</code>), compile the current project (<code>build</code>), or build and execute a binary or example target (<code>run</code>).</p>
@@ -572,7 +644,7 @@ jekt uninstall --dry-run
 </table>
 </div>
 <ul>
-<li><strong>Source extensions:</strong> C++ templates use <code>.cc</code> and <code>.hh</code>; pure C and mixed templates also use C sources/headers.</li>
+<li><strong>Source extensions:</strong> C++ templates use <code>.cc</code> and <code>.hh</code>; pure C and mixed templates also use C sources/headers. User configuration (<code>config.toml</code>) can change the <code>src/main.&lt;ext&gt;</code> extension and add extra initial files (<code>[[new.files]]</code>); see <a href="#user-configuration-configtoml"><code>new</code> / <code>init</code></a>.</li>
 <li><strong>Exclusions:</strong> Discovery always ignores components named <code>target</code>, <code>.git</code>, and <code>build</code>. <code>[build].exclude</code> adds project-relative POSIX globs:
 <ul>
 <li><code>*</code> matches zero or more characters other than <code>/</code>; <code>?</code> matches one such character.</li>
@@ -848,8 +920,8 @@ zlib = { version = "&gt;= 1.2", optional = true }
 <p>Qt Quick / QML is not supported: <code>.qml</code> files are not discovered, <code>QML_ELEMENT</code> and related macros are not detected, and <code>qmltyperegistrar</code> / <code>qmlcachegen</code> are not invoked. <code>Qt6Quick</code> / <code>Qt6Qml</code> can still be listed as ordinary <code>pkgconf</code> dependencies, but QML compilation and registration are left to the user.</p>
 <h2 id="verification-status"><a class="header" href="#verification-status">Verification Status</a></h2>
 <ul>
-<li><code>tests/qt6_widgets.rs</code> builds and runs a minimal Qt 6 Widgets application offscreen and passes locally on Arch Linux (Qt 6.12.1). On Debian stable with Qt 5.15.15 and Qt 6.8.2 installed side by side (<code>pkgconf 1.8.1</code>, <code>rustc 1.101.0</code>, <code>/usr/lib/qt6/libexec</code>), the full 148-test suite (63 unit + 85 integration) and <code>cargo clippy --all-targets --locked -- -D warnings</code> pass; <code>tests/qt6_widgets.rs</code> and <code>tests/qt_inline_moc.rs</code> run offscreen with no <code>SKIP</code>.</li>
-<li><code>.github/workflows/ci.yml</code> configures a dedicated Ubuntu <code>qt6-widgets</code> job; its first live run is pending.</li>
+<li><code>tests/qt6_widgets.rs</code> builds and runs a minimal Qt 6 Widgets application offscreen and passes locally on Arch Linux (Qt 6.12.1) and in the Windows MSYS2 UCRT64 CI job (Qt 6.12.1, GCC 16.2.0, Rust 1.101.0, <code>ninja 1.13.2</code>, <code>pkgconf 3.0.11</code>, no <code>SKIP</code>). On Debian stable with Qt 5.15.15 and Qt 6.8.2 installed side by side (<code>pkgconf 1.8.1</code>, <code>rustc 1.101.0</code>, <code>/usr/lib/qt6/libexec</code>), the full test suite and <code>cargo clippy --all-targets --locked -- -D warnings</code> pass on <code>3bc4528</code>; <code>tests/qt6_widgets.rs</code> and <code>tests/qt_inline_moc.rs</code> run offscreen with no <code>SKIP</code>.</li>
+<li><code>.github/workflows/ci.yml</code> configures a dedicated Ubuntu <code>qt6-widgets</code> job; it passes on <code>3bc4528</code>.</li>
 </ul>
 <h2 id="development-packages-and-quick-setup"><a class="header" href="#development-packages-and-quick-setup">Development Packages and Quick Setup</a></h2>
 <p>Make sure the Qt development headers and tools (<code>moc</code>, <code>uic</code>, <code>rcc</code>) are installed:</p>
@@ -861,6 +933,7 @@ zlib = { version = "&gt;= 1.2", optional = true }
 <tbody>
 <tr><td>Arch Linux</td><td><code>qt5-base</code></td><td><code>qt6-base</code></td></tr>
 <tr><td>Debian / Ubuntu</td><td><code>qtbase5-dev</code>, <code>qtbase5-dev-tools</code></td><td><code>qt6-base-dev</code>, <code>qt6-base-dev-tools</code></td></tr>
+<tr><td>MSYS2 UCRT64</td><td>Not covered on Windows CI in <code>v0.2.0</code></td><td><code>mingw-w64-ucrt-x86_64-qt6-base</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -891,7 +964,7 @@ jekt new legacy-lib -t qt5-lib
 <li>Check those candidate directories for executable files.</li>
 <li>Search <code>$PATH</code> for <code>&lt;tool&gt;-qt&lt;version&gt;</code>, then <code>&lt;tool&gt;</code> (without invoking external <code>which</code>).</li>
 </ol>
-<p>Tool lookup does not append <code>.exe</code> and relies on <code>Qt&lt;version&gt;Core.pc</code> variables or <code>$PATH</code>; see <a href="#limitations-and-roadmap">Limitations and Roadmap</a> for Windows notes. If a tool is missing, Jekt reports an error such as <code>Could not find Qt5 'moc' ...</code>.</p>
+<p>On Windows (MSYS2 UCRT64), tool lookup also resolves <code>&lt;tool&gt;.exe</code>; on Linux it relies on <code>Qt&lt;version&gt;Core.pc</code> variables or <code>$PATH</code>; see <a href="#limitations-and-roadmap">Limitations and Roadmap</a> for Windows notes. If a tool is missing, Jekt reports an error such as <code>Could not find Qt5 'moc' ...</code>.</p>
 <h2 id="header-moc"><a class="header" href="#header-moc">Header MOC</a></h2>
 <ul>
 <li>Jekt scans headers under <code>src/</code> and <code>include/</code> and registers headers containing Qt macros in <code>moc_headers</code>.</li>
@@ -1067,7 +1140,7 @@ Could not find Qt5 'rcc'
 <ol>
 <li>Install the Qt development packages for your distribution (Arch: <code>qt5-base</code> / <code>qt6-base</code>; Debian / Ubuntu: <code>qtbase5-dev</code>, <code>qtbase5-dev-tools</code>, <code>qt6-base-dev</code>, <code>qt6-base-dev-tools</code>, optionally <code>qt5-qmake</code> when using <code>QT_SELECT=qt5</code>). See <a href="#qt-widgets-integration">Qt Widgets Integration</a>.</li>
 <li>Confirm that <code>pkgconf --variable=libexecdir Qt5Core</code> or <code>pkgconf --variable=bindir Qt6Core</code> returns the tool directory.</li>
-<li>Put <code>moc-qt5</code> / <code>uic-qt5</code> / <code>rcc-qt5</code> (or <code>moc-qt6</code> / <code>uic-qt6</code> / <code>rcc-qt6</code>) or <code>moc</code> / <code>uic</code> / <code>rcc</code> on <code>$PATH</code>. Jekt does not append <code>.exe</code> (see <a href="#limitations-and-roadmap">Limitations and Roadmap</a> for Windows notes).</li>
+<li>Put <code>moc-qt5</code> / <code>uic-qt5</code> / <code>rcc-qt5</code> (or <code>moc-qt6</code> / <code>uic-qt6</code> / <code>rcc-qt6</code>) or <code>moc</code> / <code>uic</code> / <code>rcc</code> on <code>$PATH</code>. Windows (MSYS2 UCRT64) resolves <code>&lt;tool&gt;.exe</code> as well; see <a href="#limitations-and-roadmap">Limitations and Roadmap</a> for Windows notes.</li>
 <li>Check that <code>[qt].version</code> matches the installed Qt version (default: <code>"6"</code>).</li>
 </ol>
 <h2 id="stale-buildninja-appears-to-be-used"><a class="header" href="#stale-buildninja-appears-to-be-used">Stale <code>build.ninja</code> Appears to Be Used</a></h2>
@@ -1106,12 +1179,13 @@ jekt build --force
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="limitations-and-roadmap"><a class="header" href="#limitations-and-roadmap">Limitations and Roadmap</a></h1>
-<p>Current verification status, known limitations for <code>v0.1.0</code>, and candidate directions for future work. For actionable fixes to common errors, see <a href="#troubleshooting">Troubleshooting</a>.</p>
-<h2 id="verification-status-v010"><a class="header" href="#verification-status-v010">Verification Status (<code>v0.1.0</code>)</a></h2>
+<p>Current verification status, known limitations for <code>v0.2.0</code>, and candidate directions for future work. For actionable fixes to common errors, see <a href="#troubleshooting">Troubleshooting</a>.</p>
+<h2 id="verification-status-v020"><a class="header" href="#verification-status-v020">Verification Status (<code>v0.2.0</code>)</a></h2>
 <ul>
-<li><strong>Arch Linux:</strong> Local development environment with Qt 5.15.19 and Qt 6.12.1 (via <code>/usr/lib/qt6</code>). Current test suite: 63 unit + 85 integration = 148 tests passing. End-to-end dogfooding passed on a header-only C++23 project (<code>sprite-engine</code>: <code>generate</code>, <code>build</code>, <code>test</code>, <code>install</code>, <code>.pc</code> export, and <code>uninstall</code>).</li>
-<li><strong>Debian stable (<code>debian:stable-slim</code>, rootless Podman, <code>:ro</code> + <code>--network none</code>):</strong> Qt 5.15.15 and Qt 6.8.2 side by side (<code>pkgconf 1.8.1</code>, <code>rustc 1.101.0</code>, <code>/usr/lib/qt6/libexec</code>). Full 148-test suite (63 unit + 85 integration) and <code>cargo clippy --all-targets --locked -- -D warnings</code> pass on <code>6a95628</code>; <code>tests/qt6_widgets.rs</code> and <code>tests/qt_inline_moc.rs</code> pass offscreen with no <code>SKIP</code>.</li>
-<li><strong>GitHub Actions CI:</strong> Ubuntu Qt 5 CI passes (<code>pkgconf 2.5.1-4</code>); a dedicated Ubuntu <code>qt6-widgets</code> job is configured in <code>.github/workflows/ci.yml</code> and its first live run is pending.</li>
+<li><strong>Arch Linux:</strong> Local development environment with Qt 5.15.19 and Qt 6.12.1 (via <code>/usr/lib/qt6</code>). On <code>3bc4528</code>: 184 passed / 0 failed / 0 ignored (90 unit + 94 integration, no <code>SKIP</code>), with <code>cargo fmt --check</code>, <code>cargo clippy --all-targets --locked -- -D warnings</code>, and <code>cargo check --target x86_64-pc-windows-gnu --locked --all-targets</code> passing. End-to-end dogfooding passed on a header-only C++23 project (<code>sprite-engine</code>: <code>generate</code>, <code>build</code>, <code>test</code>, <code>install</code>, <code>.pc</code> export, and <code>uninstall</code>).</li>
+<li><strong>Debian stable (<code>debian:stable-slim</code>, rootless Podman, <code>:ro</code> + <code>--network none</code>):</strong> Qt 5.15.15 and Qt 6.8.2 side by side (<code>pkgconf 1.8.1</code>, <code>rustc 1.101.0</code>, <code>/usr/lib/qt6/libexec</code>). Full test suite and <code>cargo clippy --all-targets --locked -- -D warnings</code> pass on <code>3bc4528</code>; exact per-binary test counts are not recorded here.</li>
+<li><strong>Windows MSYS2 UCRT64 CI (<code>3bc4528</code>):</strong> Passed with GCC 16.2.0, Rust 1.101.0 (<code>x86_64-pc-windows-gnu</code>), <code>ninja 1.13.2</code>, <code>pkgconf 3.0.11</code>, and Qt 6.12.1 (<code>Qt6Core</code>, <code>Qt6Widgets</code>, <code>Qt6Test</code>), including <code>tests/qt6_widgets.rs</code> offscreen with no <code>SKIP</code>. <code>moc.exe</code>, <code>uic.exe</code>, and <code>rcc.exe</code> are found under <code>libexecdir</code> (<code>.../ucrt64/share/qt6/bin</code>).</li>
+<li><strong>GitHub Actions CI:</strong> Ubuntu Qt 5, Ubuntu Qt 6 Widgets, and Windows MSYS2 UCRT64 jobs pass on <code>3bc4528</code>.</li>
 </ul>
 <h2 id="qt-widgets-and-moc-limitations"><a class="header" href="#qt-widgets-and-moc-limitations">Qt Widgets and MOC Limitations</a></h2>
 <p>See <a href="#qt-widgets-integration">Qt Widgets Integration</a> for full rules and examples.</p>
@@ -1129,7 +1203,7 @@ jekt build --force
 <li>Inline <code>&lt;stem&gt;.moc</code> scanning covers <code>src/</code> (including direct <code>src/bin/*</code> and <code>src/main.*</code>), <code>examples/&lt;name&gt;.&lt;ext&gt;</code> / <code>examples/&lt;name&gt;/main.&lt;ext&gt;</code>, and recursive <code>tests/</code>. Explicit <code>[[bin]]</code> sources outside <code>src/</code>, and nested files under <code>examples/&lt;name&gt;/</code> other than <code>main.*</code>, are not scanned.</li>
 <li><code>#include "moc_&lt;stem&gt;.cpp"</code> inlining is allowed only from shared <code>src/</code> implementation files. Actual binary entries, <code>examples/</code>, and <code>tests/</code> are errors (nested shared sources such as <code>src/bin/sub/*.cpp</code> are allowed). Generated header MOC includes the header itself, so headers require <code>#pragma once</code> or an include guard.</li>
 <li><code>#include</code> detection handles only quoted <code>"..."</code> directives; <code>&lt;...&gt;</code> and macro-expanded includes are not supported.</li>
-<li>Tool lookup does not append <code>.exe</code> and relies on <code>Qt&lt;version&gt;Core.pc</code> variables or <code>$PATH</code>.</li>
+<li>Tool lookup for Qt tools resolves <code>.exe</code> suffixes on Windows (MSYS2 UCRT64); on Linux it relies on <code>Qt&lt;version&gt;Core.pc</code> variables or <code>$PATH</code>.</li>
 </ul>
 <h2 id="lockfile-limitations"><a class="header" href="#lockfile-limitations">Lockfile Limitations</a></h2>
 <ul>
@@ -1148,7 +1222,22 @@ jekt build --force
 </ul>
 <h2 id="platform-and-language-limitations"><a class="header" href="#platform-and-language-limitations">Platform and Language Limitations</a></h2>
 <ul>
-<li>Windows / MSVC and MSYS2 UCRT64 are not yet supported or verified (the implementation assumes Linux-style POSIX paths, GCC/Clang flags, <code>.a</code> / <code>.so</code> archives, and <code>compile_commands.json</code> symlinks). Qt tool lookup does not append <code>.exe</code>.</li>
+<li><strong>Windows (MSYS2 UCRT64):</strong> Supported in <code>v0.2.0</code> for MSYS2 UCRT64 only and verified by the <code>windows-msys2-ucrt64</code> GitHub Actions job (GCC, <code>pkgconf</code>, Ninja, Qt 6 Widgets offscreen). See <a href="https://github.com/enji/jekt/blob/main/spec/windows-msys2.md">Windows MSYS2 UCRT64</a>.
+<ul>
+<li><strong>MSVC ABI, <code>vcpkg</code>, and Qt WebEngine</strong> are not supported.</li>
+<li><strong>Qt 5 on Windows CI</strong> is not covered; Qt 5 tests skip when tools are absent.</li>
+<li><strong>DLL bundling / <code>windeployqt</code></strong> is not performed; MinGW runtime DLLs must be available on <code>PATH</code>.</li>
+<li><strong><code>[lib] kind = "shared"</code> on Windows</strong> returns an explicit unsupported error in <code>v0.2.0</code>; static and header-only libraries are supported.</li>
+<li><strong><code>-fsanitize=...</code></strong> flags are generally unsupported by the MinGW toolchain (Jekt does not change their emission).</li>
+<li><strong><code>compile_commands.json</code> on Windows</strong> is copied to the project root rather than symlinked. <code>jekt clean</code> removes the root copy only when it is a regular file whose bytes match <code>&lt;target&gt;/&lt;profile&gt;/compile_commands.json</code>.</li>
+<li><strong><code>[[new.files]].executable</code></strong> is a no-op on Windows.</li>
+<li><strong>Home/config lookup</strong> uses <code>XDG_CONFIG_HOME</code> / <code>HOME</code> only (no <code>USERPROFILE</code> or <code>APPDATA</code> fallback, no <code>~\</code> expansion). Outside an MSYS2 shell, pass <code>--prefix</code> and <code>--config</code> explicitly.</li>
+<li><strong>Stale static-archive members:</strong> <code>ar rcs</code> on Windows does not remove members whose object files were deleted, so incremental Windows builds can leave stale members in an existing <code>lib&lt;name&gt;.a</code>.</li>
+<li><strong>Header extension ordering:</strong> <code>HDR_EXTS</code> checks <code>H</code> before <code>h</code>; on case-insensitive filesystems (NTFS, APFS) header lookup can report <code>.H</code> even when the file is <code>.h</code>.</li>
+<li><strong>Clang ThinLTO on Windows:</strong> the live test is skipped when <code>clang++</code> targets MSVC instead of the GNU toolchain.</li>
+</ul>
+</li>
+<li><strong>Windows / MSVC</strong> is not supported.</li>
 <li>C++20 modules (<code>dyndep</code>) are not supported.</li>
 <li><code>jekt clean</code> cannot run outside a directory containing <code>Jekt.toml</code> (to protect unrelated <code>target/</code> directories).</li>
 <li><code>jekt pkg-add --path</code> applies only to Jekt projects that export <code>.pc</code> metadata. Plain <code>.pc</code> directories use <code>PKG_CONFIG_PATH</code> or <code>--with-path</code>.</li>
@@ -1157,9 +1246,11 @@ jekt build --force
 <h2 id="toolchainpkgconf-scope"><a class="header" href="#toolchainpkgconf-scope"><code>[toolchain].pkgconf</code> Scope</a></h2>
 <p><code>[toolchain].pkgconf</code> is read by <code>pkg-list</code>, <code>pkg-search</code>, <code>pkg-info</code>, and <code>pkg-add</code> only (<code>--pkgconf</code> &gt; <code>[toolchain].pkgconf</code> &gt; <code>pkgconf</code>). Build commands (<code>generate</code>, <code>build</code>, <code>run</code>, <code>test</code>, <code>install</code>) use the CLI <code>--pkgconf</code> value (default <code>pkgconf</code>) and do not read <code>[toolchain].pkgconf</code>.</p>
 <h2 id="roadmap"><a class="header" href="#roadmap">Roadmap</a></h2>
-<p>Out of scope for <code>v0.1.0</code>, with no committed release date:</p>
+<p>Out of scope for <code>v0.2.0</code>, with no committed release date:</p>
 <ul>
-<li><strong>Windows support (MSYS2 UCRT64):</strong> Targeting MSYS2 UCRT64, including <code>.exe</code> Qt tool lookup and an alternative to <code>compile_commands.json</code> symlinks.</li>
+<li><strong>Windows/MSVC adapter</strong> and MinGW DLL / shared-library support (including import libraries and <code>windeployqt</code> integration).</li>
+<li><strong>Qt 5 on Windows CI</strong> coverage.</li>
+<li><strong>Stale static-archive cleanup</strong> on incremental Windows builds (<code>ar</code> member removal).</li>
 </ul>
 
                     </main>

@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-978adda2.js";
+            window.path_to_searchindex_js = "searchindex-db58adf4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-5cf570cd.js"></script>
@@ -245,7 +245,7 @@ Could not find Qt5 'rcc'
 <ol>
 <li>Install the Qt development packages for your distribution (Arch: <code>qt5-base</code> / <code>qt6-base</code>; Debian / Ubuntu: <code>qtbase5-dev</code>, <code>qtbase5-dev-tools</code>, <code>qt6-base-dev</code>, <code>qt6-base-dev-tools</code>, optionally <code>qt5-qmake</code> when using <code>QT_SELECT=qt5</code>). See <a href="06-qt-widgets.html">Qt Widgets Integration</a>.</li>
 <li>Confirm that <code>pkgconf --variable=libexecdir Qt5Core</code> or <code>pkgconf --variable=bindir Qt6Core</code> returns the tool directory.</li>
-<li>Put <code>moc-qt5</code> / <code>uic-qt5</code> / <code>rcc-qt5</code> (or <code>moc-qt6</code> / <code>uic-qt6</code> / <code>rcc-qt6</code>) or <code>moc</code> / <code>uic</code> / <code>rcc</code> on <code>$PATH</code>. Jekt does not append <code>.exe</code> (see <a href="08-limitations-and-roadmap.html">Limitations and Roadmap</a> for Windows notes).</li>
+<li>Put <code>moc-qt5</code> / <code>uic-qt5</code> / <code>rcc-qt5</code> (or <code>moc-qt6</code> / <code>uic-qt6</code> / <code>rcc-qt6</code>) or <code>moc</code> / <code>uic</code> / <code>rcc</code> on <code>$PATH</code>. Windows (MSYS2 UCRT64) resolves <code>&lt;tool&gt;.exe</code> as well; see <a href="08-limitations-and-roadmap.html">Limitations and Roadmap</a> for Windows notes.</li>
 <li>Check that <code>[qt].version</code> matches the installed Qt version (default: <code>"6"</code>).</li>
 </ol>
 <h2 id="stale-buildninja-appears-to-be-used"><a class="header" href="#stale-buildninja-appears-to-be-used">Stale <code>build.ninja</code> Appears to Be Used</a></h2>

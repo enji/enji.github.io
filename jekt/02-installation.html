@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-978adda2.js";
+            window.path_to_searchindex_js = "searchindex-db58adf4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-5cf570cd.js"></script>
@@ -188,6 +188,12 @@ cd jekt
 cargo build --release --locked
 </code></pre>
 <p>The compiled binary is written to <code>target/release/jekt</code>.</p>
+<h2 id="windows-msys2-ucrt64"><a class="header" href="#windows-msys2-ucrt64">Windows (MSYS2 UCRT64)</a></h2>
+<p>Windows support in <code>v0.2.0</code> targets <strong>MSYS2 UCRT64 only</strong> (no MSVC, no <code>vcpkg</code>). Inside an MSYS2 UCRT64 shell, install the toolchain and Qt 6 Widgets with <code>pacman</code>:</p>
+<pre><code class="language-sh">pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-ninja \
+  mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-qt6-base
+</code></pre>
+<p>Then build as above with the <code>stable-x86_64-pc-windows-gnu</code> Rust toolchain. The <code>windows-msys2-ucrt64</code> GitHub Actions job verifies GCC, <code>pkgconf</code>, Ninja, and Qt 6 Widgets (offscreen) on UCRT64. Qt 5 is not covered on Windows CI in <code>v0.2.0</code>; see <a href="08-limitations-and-roadmap.html">Limitations and Roadmap</a> for Windows caveats.</p>
 <h2 id="optional-install-with-cargo"><a class="header" href="#optional-install-with-cargo">Optional: Install with Cargo</a></h2>
 <p>To install <code>jekt</code> onto your <code>PATH</code> (Cargo’s bin directory):</p>
 <pre><code class="language-sh">cargo install --path . --locked

@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-978adda2.js";
+            window.path_to_searchindex_js = "searchindex-db58adf4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-5cf570cd.js"></script>
@@ -214,7 +214,7 @@
 </table>
 </div>
 <ul>
-<li><strong>Source extensions:</strong> C++ templates use <code>.cc</code> and <code>.hh</code>; pure C and mixed templates also use C sources/headers.</li>
+<li><strong>Source extensions:</strong> C++ templates use <code>.cc</code> and <code>.hh</code>; pure C and mixed templates also use C sources/headers. User configuration (<code>config.toml</code>) can change the <code>src/main.&lt;ext&gt;</code> extension and add extra initial files (<code>[[new.files]]</code>); see <a href="03-usage/01-new-init.html#user-configuration-configtoml"><code>new</code> / <code>init</code></a>.</li>
 <li><strong>Exclusions:</strong> Discovery always ignores components named <code>target</code>, <code>.git</code>, and <code>build</code>. <code>[build].exclude</code> adds project-relative POSIX globs:
 <ul>
 <li><code>*</code> matches zero or more characters other than <code>/</code>; <code>?</code> matches one such character.</li>
